@@ -14,5 +14,12 @@ sidebar_position: 0
 | --- | --- |
 | [`MovementModule`](/api/vrframework-movement-runtime/MovementModule) | The movement module. |
 | [`TeleportArc`](/api/vrframework-movement-runtime/TeleportArc) | The thrown arc the player aims along, and what it lands on. |
+| [`TeleportLock`](/api/vrframework-movement-runtime/TeleportLock) | Keeps the player off a teleport point until it is unlocked, and says so when they try. |
 | [`TeleportPoint`](/api/vrframework-movement-runtime/TeleportPoint) | A marked place the player is allowed to stand, and may choose to. |
+
+## Interfaces
+
+| Name | Summary |
+| --- | --- |
+| [`ITeleportGate`](/api/vrframework-movement-runtime/ITeleportGate) | Something that can refuse the player a teleport point. |
 

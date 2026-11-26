@@ -41,8 +41,7 @@ so it is stopped by the world instead of passing through it. Nothing is ever par
 
 ## Making something grabbable
 
-Add **Grabbable Object** to it - from the Scene Builder's **Components** category, or by adding the
-component by hand. That gives the object what grabbing needs: a collider, a dynamic rigidbody with
+Add the **Grabbable Object** component to it. That gives the object what grabbing needs: a collider, a dynamic rigidbody with
 gravity, a disabled [Highlight](/tutorials/additions/highlight), and the **Grabbable** tag and layer.
 
 ![GrabbableObjectExample](/img/vault/GrabbableObjectExample.png)
@@ -60,9 +59,10 @@ The inspector is in sections.
 - **Physical Grab** - the fingers actually touching the object. You choose which fingers have to be on
   it; when they are, the object is taken and those fingers are locked in place until it is released.
 
-**Permanent Grab** keeps the object in the hand until code releases it or it is snapped into a
-[Snap Drop Zone](#snap-drop-zone). **Can Swap Hands** lets the other hand take it straight out of the
-one holding it.
+**Permanent Grab** means the object is never dropped: a hand that opens keeps it, and only a script - or
+a [Snap Drop Zone](#snap-drop-zone) that takes it from the hand - puts it down. **Can Swap Hands** lets
+the other hand take it straight out of the one holding it. A permanent object can change hands that way
+too, or by the second hand joining and the first one opening.
 
 ### Two Hands
 
@@ -82,7 +82,7 @@ good for a normal prop; the ones worth knowing are:
 
 | Setting | What it does |
 | --- | --- |
-| **Turns The Hand** | Whether turning the wrist turns the object. Off for something held loosely, like a torch resting in the palm |
+| **Turns The Hand** | Whether turning the object turns the hand with it. Off for the stick on a valve: the hand rides round with the valve, but the wrist keeps facing where the trainee faces |
 | **Snap** | Where the object is placed the moment it is taken |
 | **Suspend Gravity** | Gravity off while held, so the hold does not fight a constant downward bias |
 | **Ignore Hand Collision** | Hand and object stop colliding while held |
@@ -90,7 +90,7 @@ good for a normal prop; the ones worth knowing are:
 | **Velocity Window** | How much of the recent hand motion a throw is measured over |
 | **Linear / Angular Multiplier** | Scales the throw. A ball can be tuned to fly and a crate to drop |
 
-**Break Distance** (in *What Can Be Grabbed*) is how far the hand may be dragged away from the player's
+**Break Distance**, in the same section, is how far the hand may be dragged away from the player's
 real hand before the object is let go - the escape hatch for an object that has got stuck.
 
 ### What Can Be Grabbed
@@ -98,15 +98,20 @@ real hand before the object is let go - the escape hatch for an object that has 
 A grabbable is usually one component on a parent whose shape is spread over several children. Leave
 **Grab Colliders** empty and every collider under the object counts. Fill it in to say *only these*.
 
+On an object with grip points, **Grip Tie Distance** is how close two of them have to be to count as
+equally near the hand. Then their **Priority** decides, not the distance.
+
 ### Fingers
 
 **Close Onto Shape** curls the fingers onto the object when it is picked up, so a hand grabbing an
 unposed object still closes around it rather than through it. For a hand shape you actually authored,
-use a **Grip Point**.
+use a **Grip Point** - **Add A Grip Point** makes one. Once the object has a grip point this setting is
+greyed out, because the grip point decides.
 
 ### Events
 
-**On Grab**, **On Release** and **On Swap Hands**.
+**On Grab**, **On Release** and **On Swap Hands**. A permanent object, which is never let go, does not
+show On Release.
 
 > To stop the trainee grabbing something, disable the **Grabbable Object** component. **Never** disable
 > the collider - the object then falls through the world.
@@ -139,6 +144,16 @@ grip and a foregrip, a valve has two spokes.
 - **Auto** - close them onto the object's actual shape.
 - **Custom** - the pose you author below.
 
+With **Custom**, **Finger Freedom** says finger by finger how much of the pose it keeps:
+
+- **Locked** - holds the pose. The trainee's own finger is not read.
+- **Constrained** - follows the trainee's finger, but never closes further than the pose, so it can lift
+  off the object and cannot sink into it.
+- **Free** - the trainee's own finger, as if nothing were posed. A trigger finger.
+
+It is set on the grip point rather than on each hand's pose, so a pistol's trigger finger is free
+whichever hand holds it.
+
 **Two Hands** - a point's **role**: the hand that positions the object, the one that steadies it, or
 either. A rifle's grip is the positioning point and its foregrip the steadying one - that is what stops
 a rifle grabbed foregrip-first from being aimed by its foregrip.
@@ -168,6 +183,21 @@ Then press **Keep This Pose** to store it on the point, or **Discard** to keep w
 > The pose stores the **wrist**, in the grip point's own space. That is why a grip point that moves at
 > run time - a lever's handle, say - takes the hand with it, and why the same pose works on a rig whose
 > hands are built slightly differently.
+
+### Showing the trainee where to hold it
+
+There are two ways to put a ghost hand on an object as a hint:
+
+- **On a grip point** - call **ShowHand(true)** from any event, and the project's hand appears at that
+  point in its authored pose, drawn with the project's highlight. **ShowHand(false)** puts it away.
+  Nothing to set up, and nothing to change.
+- **Hand Highlight** - for full control. In the Grabbable Object's **Hand Highlight** section,
+  **Add A Hand Highlight** puts one for the left or the right hand under the object. Any hand model
+  works. Pose it in the scene with **Close Onto Object**, **Fist** and **Open**, or with **Copy The Pose
+  Of A Grip Point**. **Show On Start** shows it from the beginning, **Hide While Held** puts it away while
+  the object is in a hand, and **Show()** / **Hide()** work from any event. A
+  [Highlight](/tutorials/additions/highlight) next to it decides how it is drawn; without one it keeps
+  the model's own materials.
 
 ---
 
@@ -224,10 +254,10 @@ limits as a drawer, and pressing it fires that constraint's **End** event while 
 **Start** one. **Returns** decides whether it springs back on its own.
 
 The fingertips have their own small physics bodies, so a poke is a real touch rather than a raycast, and
-nothing here pushes back on the hand.
+nothing here pushes back on the hand. A palm presses a button the same way a finger does.
 
 For a surface that is only touched rather than pressed, use **Poke Interactable** and its **On Touched**
-event.
+and **On Lifted** events.
 
 ---
 
@@ -237,12 +267,14 @@ A place an object belongs. It takes what it accepts, eases it into its seat and 
 
 ![SnapDropZoneExample](/img/vault/SnapDropZoneExample.png)
 
-- **Mode** - **Normal** keeps the object for good (the grabbable is switched off, so no hand takes it
+- **Snap Type** - **Normal** keeps the object for good (the grabbable is switched off, so no hand takes it
   back) or **Repick** lets it be picked straight back up.
 - **Takes** - **From The Hand**, as soon as it is inside, or only once the hand has **let go** of it
   inside the zone.
+- **Ease Over** - how long the object takes to ease into its seat. **Wait Before Taking Again** keeps an
+  object the trainee has just taken out from being snapped straight back in.
 - **Accepts** - one particular **Object**, or anything with a given **Tag**.
-- **Snapped Transform** - the **Seat** it eases onto, how long that takes, and which of **position**,
+- **Snapped Transform** - the **Seat** it eases onto, and which of **position**,
   **rotation** and **scale** are matched. Turn **scale** off and a snapped object keeps its own size.
   ![SDZExampleBoxes](/img/vault/SDZExampleBoxes.png)
 - **Events** - **On Snap** and **On Unsnap**.

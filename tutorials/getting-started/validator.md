@@ -51,8 +51,8 @@ quiet.
 
 Scene layout · VRCore · Modules · Build · then a rule per module - Audio, Localization, Platform and
 its report, Interaction, Grabbable objects, Grab hands, Snap drop zones, Poke surfaces, Minigames,
-Mistakes, Streaming, Movement, Speech Recognition - and finally the Scenario: its layout and its
-branching.
+Mistakes, Streaming, Movement, Speech Recognition, the Recenter Watch and Safe Zones - and finally the
+Scenario: its layout and its branching.
 
 > The Validator does not have an opinion about how you author your scene. A kinematic rigidbody or a
 > trigger collider on a grabbable, for instance, is a supported choice and is not reported - it is only
@@ -63,5 +63,5 @@ branching.
 - After **[Project Setup](/tutorials/getting-started/project-setup)**, to see what the setup could not
   decide for you.
 - After building a scene with the **[Scene Builder](/tutorials/getting-started/scene-builder)**.
-- Before every build. **VRFramework** → **Validate to Console** does the same run without the window,
-  which is what you want from a build step.
+- Before every build. **To console** writes the whole report to the console and the VRF Logger, if you
+  want to keep it with the build.

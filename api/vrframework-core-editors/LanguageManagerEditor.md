@@ -58,6 +58,23 @@ protected override void DrawBody()
 
 [View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Editor/Language/LanguageManagerEditor.cs#L34)
 
+### DrawLanguageDropdown(LanguageManager) {#drawlanguagedropdown-languagemanager}
+
+The "Selected Language" dropdown for a manager. Shared with the PlatformConfig inspector, which
+drives the same manager, so both save the choice the same way.
+
+```csharp
+public static void DrawLanguageDropdown(LanguageManager manager)
+```
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `manager` | [`LanguageManager`](/api/vrframework-localization-runtime/LanguageManager) | The manager to switch, or null to show "N/A" with nothing to pick. |
+
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Editor/Language/LanguageManagerEditor.cs#L96)
+
 ### OnDisable() {#ondisable}
 
 Releases what the inspector bound while it was open.
@@ -77,4 +94,23 @@ protected override void OnEnable()
 ```
 
 [View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Editor/Language/LanguageManagerEditor.cs#L20)
+
+### SelectAndSave(LanguageManager, int) {#selectandsave-languagemanager-int32}
+
+Switches the manager to a language and saves it as the scene's, so the choice is still there
+after a script reload, in Play mode and in a build. Written through a SerializedObject, so it
+is undoable, dirties the scene and records a prefab override like any other edit.
+
+```csharp
+public static void SelectAndSave(LanguageManager manager, int index)
+```
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `manager` | [`LanguageManager`](/api/vrframework-localization-runtime/LanguageManager) | The manager to switch. |
+| `index` | [`int`](https://learn.microsoft.com/dotnet/api/system.int32) | Index into its config's language list. |
+
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Editor/Language/LanguageManagerEditor.cs#L125)
 

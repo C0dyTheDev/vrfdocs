@@ -38,7 +38,7 @@ public static SettingsProvider[] CreateSettingsProviders()
 
 **Returns** [`SettingsProvider[]`](https://docs.unity3d.com/ScriptReference/SettingsProvider[].html) - The providers Unity should show.
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Editor/VRFrameworkSettingsProvider.cs#L336)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Editor/VRFrameworkSettingsProvider.cs#L342)
 
 ### OnActivate(string, VisualElement) {#onactivate-string-visualelement}
 

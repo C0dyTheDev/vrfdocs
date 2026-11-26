@@ -136,7 +136,7 @@ public Pose GripInWrist { get; }
 
 **Returns** [`Pose`](https://docs.unity3d.com/ScriptReference/Pose.html)
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/GrabHand.cs#L803)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/GrabHand.cs#L808)
 
 ### IsFistClosed {#isfistclosed}
 
@@ -179,7 +179,7 @@ the object is not caught straight back by the fingers still closed around it.
 public void Release()
 ```
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/GrabHand.cs#L840)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/GrabHand.cs#L845)
 
 ### SetFingerStateOff(FingerType) {#setfingerstateoff-fingertype}
 
@@ -195,7 +195,7 @@ public void SetFingerStateOff(FingerType fingerType)
 | --- | --- | --- |
 | `fingerType` | [`FingerType`](/api/vrframework-interaction-runtime/FingerType) | Finger that lost contact. |
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/GrabHand.cs#L882)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/GrabHand.cs#L887)
 
 ### SetFingerStateOn(FingerType) {#setfingerstateon-fingertype}
 
@@ -211,7 +211,7 @@ public void SetFingerStateOn(FingerType fingerType)
 | --- | --- | --- |
 | `fingerType` | [`FingerType`](/api/vrframework-interaction-runtime/FingerType) | Finger that made contact. |
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/GrabHand.cs#L873)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/GrabHand.cs#L878)
 
 ### SetPhysicalGrabDistanceToDropMultiplier(float) {#setphysicalgrabdistancetodropmultiplier-single}
 
@@ -227,7 +227,7 @@ public void SetPhysicalGrabDistanceToDropMultiplier(float multiplier)
 | --- | --- | --- |
 | `multiplier` | [`float`](https://learn.microsoft.com/dotnet/api/system.single) | Distance in metres. |
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/GrabHand.cs#L908)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/GrabHand.cs#L913)
 
 ### SetPhysicalGrabDistanceToDropThreshold(float) {#setphysicalgrabdistancetodropthreshold-single}
 
@@ -244,5 +244,5 @@ public void SetPhysicalGrabDistanceToDropThreshold(float threshold)
 | --- | --- | --- |
 | `threshold` | [`float`](https://learn.microsoft.com/dotnet/api/system.single) | Distance in metres. |
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/GrabHand.cs#L901)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/GrabHand.cs#L906)
 

@@ -45,7 +45,7 @@ public GrabType[] acceptedTypes
 
 **Returns** `GrabType[]`
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/GripPoint.cs#L101)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/GripPoint.cs#L113)
 
 ### allowedHand {#allowedhand}
 
@@ -57,6 +57,24 @@ public HandFilter allowedHand
 **Returns** [`HandFilter`](/api/vrframework-interaction-runtime/HandFilter)
 
 [View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/GripPoint.cs#L83)
+
+### fingerFreedom {#fingerfreedom}
+
+Which fingers of the pose authored here hold it, and which the player keeps. Only read when
+[`fingers`](/api/vrframework-interaction-runtime/GripPoint#fingers) is [`Custom`](/api/vrframework-interaction-runtime/GripFingers#custom).
+
+Locked fingers hold the pose. Constrained ones follow the player's own finger but never close
+further than the pose, so they can lift off the object and cannot sink into it. Free ones are
+the player's, as if nothing had been posed - the trigger finger on a pistol grip.
+
+```csharp
+[Tooltip("Which fingers of the authored pose hold it, and which the player keeps. Used with Custom.")]
+public PoseFreedom fingerFreedom
+```
+
+**Returns** [`PoseFreedom`](/api/vrframework-interaction-runtime/PoseFreedom)
+
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/GripPoint.cs#L101)
 
 ### fingers {#fingers}
 
@@ -79,7 +97,7 @@ public UnityEvent OnGrab
 
 **Returns** [`UnityEvent`](https://docs.unity3d.com/ScriptReference/Events.UnityEvent.html)
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/GripPoint.cs#L136)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/GripPoint.cs#L148)
 
 ### OnRelease {#onrelease}
 
@@ -91,7 +109,7 @@ public UnityEvent OnRelease
 
 **Returns** [`UnityEvent`](https://docs.unity3d.com/ScriptReference/Events.UnityEvent.html)
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/GripPoint.cs#L139)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/GripPoint.cs#L151)
 
 ### poses {#poses}
 
@@ -107,7 +125,7 @@ public List<GripPose> poses
 
 **Returns** `List<GripPose>`
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/GripPoint.cs#L122)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/GripPoint.cs#L134)
 
 ### priority {#priority}
 
@@ -118,7 +136,7 @@ public int priority
 
 **Returns** [`int`](https://learn.microsoft.com/dotnet/api/system.int32)
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/GripPoint.cs#L107)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/GripPoint.cs#L119)
 
 ### role {#role}
 
@@ -129,7 +147,7 @@ public GripRole role
 
 **Returns** [`GripRole`](/api/vrframework-interaction-runtime/GripRole)
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/GripPoint.cs#L95)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/GripPoint.cs#L107)
 
 ### shared {#shared}
 
@@ -140,7 +158,7 @@ public bool shared
 
 **Returns** [`bool`](https://learn.microsoft.com/dotnet/api/system.boolean)
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/GripPoint.cs#L113)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/GripPoint.cs#L125)
 
 ## Properties
 
@@ -154,7 +172,7 @@ public bool Constrains { get; }
 
 **Returns** [`bool`](https://learn.microsoft.com/dotnet/api/system.boolean)
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/GripPoint.cs#L208)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/GripPoint.cs#L220)
 
 ### Constraints {#constraints}
 
@@ -173,7 +191,7 @@ public List<GripConstraint> Constraints { get; }
 
 **Returns** `List<GripConstraint>`
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/GripPoint.cs#L161)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/GripPoint.cs#L173)
 
 ### Grabbable {#grabbable}
 
@@ -185,7 +203,7 @@ public GrabbableObject Grabbable { get; }
 
 **Returns** [`GrabbableObject`](/api/vrframework-interaction-runtime/GrabbableObject)
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/GripPoint.cs#L195)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/GripPoint.cs#L207)
 
 ### HandShown {#handshown}
 
@@ -197,7 +215,7 @@ public bool HandShown { get; }
 
 **Returns** [`bool`](https://learn.microsoft.com/dotnet/api/system.boolean)
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/GripPoint.cs#L148)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/GripPoint.cs#L160)
 
 ### HeldBy {#heldby}
 
@@ -209,7 +227,7 @@ public GrabHand HeldBy { get; }
 
 **Returns** [`GrabHand`](/api/vrframework-interaction-runtime/GrabHand)
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/GripPoint.cs#L142)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/GripPoint.cs#L154)
 
 ### MovesAPart {#movesapart}
 
@@ -221,7 +239,7 @@ public bool MovesAPart { get; }
 
 **Returns** [`bool`](https://learn.microsoft.com/dotnet/api/system.boolean)
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/GripPoint.cs#L224)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/GripPoint.cs#L236)
 
 ## Methods
 
@@ -242,7 +260,7 @@ public bool Accepts(GrabHand hand, GrabType grabType)
 
 **Returns** [`bool`](https://learn.microsoft.com/dotnet/api/system.boolean)
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/GripPoint.cs#L321)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/GripPoint.cs#L333)
 
 ### Admits(GrabHand) {#admits-grabhand}
 
@@ -266,7 +284,7 @@ public bool Admits(GrabHand hand)
 
 **Returns** [`bool`](https://learn.microsoft.com/dotnet/api/system.boolean)
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/GripPoint.cs#L301)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/GripPoint.cs#L313)
 
 ### Allowed(Pose) {#allowed-pose}
 
@@ -289,7 +307,7 @@ public Pose Allowed(Pose wanted)
 
 **Returns** [`Pose`](https://docs.unity3d.com/ScriptReference/Pose.html)
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/GripPoint.cs#L249)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/GripPoint.cs#L261)
 
 ### AttachFor(GrabHand) {#attachfor-grabhand}
 
@@ -311,7 +329,7 @@ public Transform AttachFor(GrabHand hand)
 
 **Returns** [`Transform`](https://docs.unity3d.com/ScriptReference/Transform.html) - A transform for the hold to align to. Never null.
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/GripPoint.cs#L381)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/GripPoint.cs#L393)
 
 ### Compose(IReadOnlyList\<GripConstraint>, Pose) {#compose-gripconstraint-pose}
 
@@ -336,7 +354,7 @@ public static Pose Compose(IReadOnlyList<GripConstraint> constraints, Pose wante
 
 **Returns** [`Pose`](https://docs.unity3d.com/ScriptReference/Pose.html) - The pose they allow between them, or `wanted`if none of them apply.
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/GripPoint.cs#L267)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/GripPoint.cs#L279)
 
 ### HasPoseFor(HandType) {#hasposefor-handtype}
 
@@ -354,7 +372,7 @@ public bool HasPoseFor(HandType hand)
 
 **Returns** [`bool`](https://learn.microsoft.com/dotnet/api/system.boolean)
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/GripPoint.cs#L366)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/GripPoint.cs#L378)
 
 ### PoseFor(HandType) {#posefor-handtype}
 
@@ -372,7 +390,7 @@ public GripPose PoseFor(HandType hand)
 
 **Returns** [`GripPose`](/api/vrframework-interaction-runtime/GripPose)
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/GripPoint.cs#L339)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/GripPoint.cs#L351)
 
 ### PoseForOrNew(HandType) {#poseforornew-handtype}
 
@@ -390,7 +408,7 @@ public GripPose PoseForOrNew(HandType hand)
 
 **Returns** [`GripPose`](/api/vrframework-interaction-runtime/GripPose)
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/GripPoint.cs#L351)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/GripPoint.cs#L363)
 
 ### ShowHand(bool) {#showhand-boolean}
 
@@ -414,6 +432,10 @@ The hand shown is the one this point is for. A point that accepts either shows t
 one, or the left when the left is the only pose authored on it;
 [`ShowHand(HandType, bool)`](/api/vrframework-interaction-runtime/GripPoint#showhand-handtype-boolean) says outright.
 
+This is the simple way: the project's hand, the project's highlight, nothing to set up. A hint
+that needs its own model, pose or look is a [`HandHighlight`](/api/vrframework-interaction-runtime/HandHighlight) instead, added from
+the Grabbable Object's inspector.
+
 ```csharp
 public void ShowHand(bool show)
 ```
@@ -424,7 +446,7 @@ public void ShowHand(bool show)
 | --- | --- | --- |
 | `show` | [`bool`](https://learn.microsoft.com/dotnet/api/system.boolean) | True to show the hand, false to hide it. |
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/GripPoint.cs#L476)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/GripPoint.cs#L493)
 
 ### ShowHand(HandType, bool) {#showhand-handtype-boolean}
 
@@ -441,5 +463,5 @@ public void ShowHand(HandType hand, bool show)
 | `hand` | [`HandType`](/api/vrframework-interaction-runtime/HandType) | Which hand to show. Ignored when hiding, which hides whichever is shown. |
 | `show` | [`bool`](https://learn.microsoft.com/dotnet/api/system.boolean) | True to show the hand, false to hide it. |
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/GripPoint.cs#L491)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/GripPoint.cs#L508)
 

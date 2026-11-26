@@ -62,8 +62,9 @@ which key. Sort by key, or hide translated or untranslated entries.
 
 ![PickAudio](/img/vault/PickAudio.png)
 
-**Use Custom Audio Source** plays through this object's own AudioSource instead of the Audio module's
-default one - use it for anything that should sound like it comes from a place in the room.
+**Use Custom Audio Source** plays through the AudioSource in **Custom Audio Source** instead of the
+Audio module's default one - use it for anything that should sound like it comes from a place in the
+room.
 
 ## Graphics
 
@@ -76,8 +77,8 @@ default one - use it for anything that should sound like it comes from a place i
 
 ## Text
 
-**Localized Text** puts a translated string into a TextMeshPro component. The **Localized Text** card in
-the Scene Builder gives you a world-space text with the component already on it.
+**Localized Text** puts a translated string into the world-space TextMeshPro on the same object. Adding
+the component adds the TextMeshPro too, if the object does not have one.
 
 ![LocalizedTextExample](/img/vault/LocalizedTextExample.png)
 

@@ -57,6 +57,7 @@ sidebar_position: 0
 | [`PlatformSceneDrawer`](/api/vrframework-core-editors/PlatformSceneDrawer) | Draws one scene the platform may launch, with its parameters folded underneath. |
 | [`PlayAudioEditor`](/api/vrframework-core-editors/PlayAudioEditor) | Editor for PlayAudio script |
 | [`PlayerRecenterEditor`](/api/vrframework-core-editors/PlayerRecenterEditor) | Editor for the PlayerRecenter script - gives the object a recognisable hierarchy icon. |
+| [`PlayerSafeZoneEditor`](/api/vrframework-core-editors/PlayerSafeZoneEditor) | Editor for PlayerSafeZone/api/vrframework-interaction-runtime/PlayerSafeZone. |
 | [`ProgressButton`](/api/vrframework-core-editors/ProgressButton) | A button on the graph canvas, wrapped so it carries a status bar hint of its own. |
 | [`ProgressChildElement`](/api/vrframework-core-editors/ProgressChildElement) | A graph element laid out by its parent rather than positioned on the canvas itself - headers, port holders and the like. |
 | [`ProgressEditor`](/api/vrframework-core-editors/ProgressEditor) | The Progress Graph Editor window: the scene's scenario drawn as a node graph, one node per block and one line per enqueue. |
@@ -71,6 +72,7 @@ sidebar_position: 0
 | [`RecenterWatchEditor`](/api/vrframework-core-editors/RecenterWatchEditor) | Editor for the recenter watch. |
 | [`ScenarioEditor`](/api/vrframework-core-editors/ScenarioEditor) | Editor for the Scenario script. |
 | [`SceneBuilder`](/api/vrframework-core-editors/SceneBuilder) | Browses everything that can go into a scene - modules, prefabs, external assets, scene templates and framework components - and gets it there by button or by drag and drop. |
+| [`SceneLookup`](/api/vrframework-core-editors/SceneLookup) | FindAnyObjectByType<T>for inspectors and drawers. |
 | [`SceneNameDrawer`](/api/vrframework-core-editors/SceneNameDrawer) | Draws a SceneName string field as a picker over the scenes the next build would ship. |
 | [`SearchablePopup`](/api/vrframework-core-editors/SearchablePopup) | A popup list with a search box, for picking one item out of a long list. |
 | [`SelectionBox`](/api/vrframework-core-editors/SelectionBox) | The rubber band drawn while dragging across empty canvas to select several blocks at once. |

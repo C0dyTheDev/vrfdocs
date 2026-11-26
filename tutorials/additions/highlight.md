@@ -26,8 +26,7 @@ There are two **Types**:
 - A **Grabbable Object** adds a Highlight when you add it, preset to the yellow overlay the hands switch
   on, and leaves it **disabled**.
 - A **Snap Drop Zone** brings a blue transparent one.
-- The Scene Builder's **Highlightable** card adds a disabled yellow one to anything else, ready for a
-  scenario step to switch on.
+- On anything else, add it yourself and untick it, ready for a scenario step to switch on.
 
 That is the normal way to use it: leave the component disabled and enable it from an event when the
 trainee should be looking at this thing.

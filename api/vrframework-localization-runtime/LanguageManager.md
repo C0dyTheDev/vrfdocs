@@ -8,11 +8,12 @@ description: 'The localization module.'
 
 # LanguageManager
 
-**Class** · namespace `VRFramework.Localization.Runtime` · assembly `VRFramework.Localization.Runtime` · [view source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Language/LanguageManager.cs#L20)
+**Class** · namespace `VRFramework.Localization.Runtime` · assembly `VRFramework.Localization.Runtime` · [view source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Language/LanguageManager.cs#L21)
 
 The localization module. Holds the language config and the three translation assets, decides
-which language the session runs in - the platform's choice wins, otherwise the first configured
-one - and resolves translation IDs to text, audio and sprites. Registers itself as
+which language the session runs in - the platform's choice wins, otherwise the one saved with
+the inspector's picker, otherwise the first configured one - and resolves translation IDs to
+text, audio and sprites. Registers itself as
 [`ILocalizationService`](/api/vrframework-core-runtime/ILocalizationService).
 
 A key that does not resolve is reported once rather than every frame, and the fallback
@@ -39,7 +40,7 @@ public LanguageAudioInstance audioInstance
 
 **Returns** [`LanguageAudioInstance`](/api/vrframework-localization-runtime/LanguageAudioInstance)
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Language/LanguageManager.cs#L28)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Language/LanguageManager.cs#L29)
 
 ### config {#config}
 
@@ -51,7 +52,7 @@ public LanguageConfig config
 
 **Returns** [`LanguageConfig`](/api/vrframework-localization-runtime/LanguageConfig)
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Language/LanguageManager.cs#L24)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Language/LanguageManager.cs#L25)
 
 ### dirtyAudio {#dirtyaudio}
 
@@ -63,7 +64,7 @@ public bool dirtyAudio
 
 **Returns** [`bool`](https://learn.microsoft.com/dotnet/api/system.boolean)
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Language/LanguageManager.cs#L33)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Language/LanguageManager.cs#L42)
 
 ### dirtySprite {#dirtysprite}
 
@@ -75,7 +76,7 @@ public bool dirtySprite
 
 **Returns** [`bool`](https://learn.microsoft.com/dotnet/api/system.boolean)
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Language/LanguageManager.cs#L33)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Language/LanguageManager.cs#L42)
 
 ### dirtyText {#dirtytext}
 
@@ -87,7 +88,22 @@ public bool dirtyText
 
 **Returns** [`bool`](https://learn.microsoft.com/dotnet/api/system.boolean)
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Language/LanguageManager.cs#L33)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Language/LanguageManager.cs#L42)
+
+### selectedLanguageId {#selectedlanguageid}
+
+ID of the language this scene starts in when the platform does not name one. Set by the
+language picker in the inspector and saved with the scene. Kept by ID rather than by name, so
+renaming the language or moving it in the config does not lose it. Empty, or the ID of a
+language since taken out of the config, starts in the first configured language.
+
+```csharp
+public string selectedLanguageId
+```
+
+**Returns** [`string`](https://learn.microsoft.com/dotnet/api/system.string)
+
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Language/LanguageManager.cs#L39)
 
 ### spriteInstance {#spriteinstance}
 
@@ -99,7 +115,7 @@ public LanguageSpriteInstance spriteInstance
 
 **Returns** [`LanguageSpriteInstance`](/api/vrframework-localization-runtime/LanguageSpriteInstance)
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Language/LanguageManager.cs#L30)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Language/LanguageManager.cs#L31)
 
 ### textInstance {#textinstance}
 
@@ -111,7 +127,7 @@ public LanguageTextInstance textInstance
 
 **Returns** [`LanguageTextInstance`](/api/vrframework-localization-runtime/LanguageTextInstance)
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Language/LanguageManager.cs#L26)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Language/LanguageManager.cs#L27)
 
 ## Properties
 
@@ -125,7 +141,7 @@ public override int DefaultInitOrder { get; }
 
 **Returns** [`int`](https://learn.microsoft.com/dotnet/api/system.int32)
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Language/LanguageManager.cs#L49)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Language/LanguageManager.cs#L58)
 
 ### IsLoaded {#isloaded}
 
@@ -137,11 +153,12 @@ public bool IsLoaded { get; }
 
 **Returns** [`bool`](https://learn.microsoft.com/dotnet/api/system.boolean)
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Language/LanguageManager.cs#L54)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Language/LanguageManager.cs#L75)
 
 ### Language {#language}
 
-The language currently selected.
+The language currently selected. Held in memory, so a script reload empties it; the choice
+that survives one is [`selectedLanguageId`](/api/vrframework-localization-runtime/LanguageManager#selectedlanguageid), which [`OnEnable()`](/api/vrframework-localization-runtime/LanguageManager#onenable) puts back.
 
 ```csharp
 public string Language { get; }
@@ -149,7 +166,7 @@ public string Language { get; }
 
 **Returns** [`string`](https://learn.microsoft.com/dotnet/api/system.string)
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Language/LanguageManager.cs#L52)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Language/LanguageManager.cs#L64)
 
 ### LanguageCount {#languagecount}
 
@@ -161,7 +178,7 @@ public int LanguageCount { get; }
 
 **Returns** [`int`](https://learn.microsoft.com/dotnet/api/system.int32)
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Language/LanguageManager.cs#L45)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Language/LanguageManager.cs#L54)
 
 ### LanguageIndex {#languageindex}
 
@@ -173,7 +190,20 @@ public int LanguageIndex { get; }
 
 **Returns** [`int`](https://learn.microsoft.com/dotnet/api/system.int32)
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Language/LanguageManager.cs#L43)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Language/LanguageManager.cs#L52)
+
+### SelectedLanguage {#selectedlanguage}
+
+The language saved in [`selectedLanguageId`](/api/vrframework-localization-runtime/LanguageManager#selectedlanguageid), as the config lists it now. Null when
+nothing is saved, or the saved language is no longer in the config.
+
+```csharp
+public Language SelectedLanguage { get; }
+```
+
+**Returns** [`Language`](/api/vrframework-localization-runtime/Language)
+
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Language/LanguageManager.cs#L70)
 
 ## Methods
 
@@ -192,7 +222,7 @@ public void ChooseLanguage(int index)
 | --- | --- | --- |
 | `index` | [`int`](https://learn.microsoft.com/dotnet/api/system.int32) | Index into the config's language list. |
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Language/LanguageManager.cs#L352)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Language/LanguageManager.cs#L401)
 
 ### GetAudio(string) {#getaudio-string}
 
@@ -210,7 +240,7 @@ public AudioClip GetAudio(string key)
 
 **Returns** [`AudioClip`](https://docs.unity3d.com/ScriptReference/AudioClip.html) - The clip, the untranslated fallback, or null when the ID is unknown.
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Language/LanguageManager.cs#L114)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Language/LanguageManager.cs#L135)
 
 ### GetAudioWithName(string) {#getaudiowithname-string}
 
@@ -229,7 +259,7 @@ public AudioClip GetAudioWithName(string name)
 
 **Returns** [`AudioClip`](https://docs.unity3d.com/ScriptReference/AudioClip.html) - The clip, the untranslated fallback, or null when no entry has that name.
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Language/LanguageManager.cs#L151)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Language/LanguageManager.cs#L172)
 
 ### GetLanguage(int) {#getlanguage-int32}
 
@@ -247,7 +277,7 @@ public Language GetLanguage(int index)
 
 **Returns** [`Language`](/api/vrframework-localization-runtime/Language) - The language, or null when the index is out of range.
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Language/LanguageManager.cs#L383)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Language/LanguageManager.cs#L432)
 
 ### GetSprite(string) {#getsprite-string}
 
@@ -265,7 +295,7 @@ public Sprite GetSprite(string key)
 
 **Returns** [`Sprite`](https://docs.unity3d.com/ScriptReference/Sprite.html) - The sprite, the untranslated fallback, or null when the ID is unknown.
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Language/LanguageManager.cs#L124)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Language/LanguageManager.cs#L145)
 
 ### GetSpriteWithName(string) {#getspritewithname-string}
 
@@ -284,7 +314,7 @@ public Sprite GetSpriteWithName(string name)
 
 **Returns** [`Sprite`](https://docs.unity3d.com/ScriptReference/Sprite.html) - The sprite, the untranslated fallback, or null when no entry has that name.
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Language/LanguageManager.cs#L165)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Language/LanguageManager.cs#L186)
 
 ### GetText(string) {#gettext-string}
 
@@ -302,7 +332,7 @@ public string GetText(string key)
 
 **Returns** [`string`](https://learn.microsoft.com/dotnet/api/system.string) - The translated text, the untranslated fallback, or "[key]" when the ID is unknown.
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Language/LanguageManager.cs#L104)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Language/LanguageManager.cs#L125)
 
 ### GetTextWithName(string) {#gettextwithname-string}
 
@@ -321,7 +351,7 @@ public string GetTextWithName(string name)
 
 **Returns** [`string`](https://learn.microsoft.com/dotnet/api/system.string) - The translated text, the untranslated fallback, or "[name]" when no entry has that name.
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Language/LanguageManager.cs#L137)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Language/LanguageManager.cs#L158)
 
 ### InvalidateAll() {#invalidateall}
 
@@ -331,7 +361,7 @@ Marks the text, audio and sprite maps as needing a rebuild.
 public void InvalidateAll()
 ```
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Language/LanguageManager.cs#L394)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Language/LanguageManager.cs#L443)
 
 ### OnCleanup() {#oncleanup}
 
@@ -341,7 +371,21 @@ Unregisters the module.
 public override void OnCleanup()
 ```
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Language/LanguageManager.cs#L214)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Language/LanguageManager.cs#L235)
+
+### OnEnable() {#onenable}
+
+Puts the saved language back when the manager comes up, which after a script reload is the
+only thing that does in edit mode: modules are only started in Play mode. Without it the
+inspector shows a blank language and the edit-mode previews quietly read the first one.
+Leaves a language that is already set alone, and does not rebuild the lookup maps - the
+editor rebuilds those itself the next time it needs them.
+
+```csharp
+protected virtual void OnEnable()
+```
+
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Language/LanguageManager.cs#L247)
 
 ### OnInit() {#oninit}
 
@@ -352,7 +396,7 @@ the lookup maps.
 public override void OnInit()
 ```
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Language/LanguageManager.cs#L204)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Language/LanguageManager.cs#L225)
 
 ### RaiseLanguageChanged() {#raiselanguagechanged}
 
@@ -362,7 +406,7 @@ Override to hook analytics or a custom UI refresh into language switches.
 protected virtual void RaiseLanguageChanged()
 ```
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Language/LanguageManager.cs#L262)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Language/LanguageManager.cs#L311)
 
 ### ResolveAudio(string) {#resolveaudio-string}
 
@@ -380,7 +424,7 @@ protected virtual AudioClip ResolveAudio(string key)
 
 **Returns** [`AudioClip`](https://docs.unity3d.com/ScriptReference/AudioClip.html) - The clip to play, or null.
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Language/LanguageManager.cs#L288)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Language/LanguageManager.cs#L337)
 
 ### ResolveSprite(string) {#resolvesprite-string}
 
@@ -398,7 +442,7 @@ protected virtual Sprite ResolveSprite(string key)
 
 **Returns** [`Sprite`](https://docs.unity3d.com/ScriptReference/Sprite.html) - The sprite to show, or null.
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Language/LanguageManager.cs#L306)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Language/LanguageManager.cs#L355)
 
 ### ResolveText(string) {#resolvetext-string}
 
@@ -416,7 +460,7 @@ protected virtual string ResolveText(string key)
 
 **Returns** [`string`](https://learn.microsoft.com/dotnet/api/system.string) - The text to display.
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Language/LanguageManager.cs#L270)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Language/LanguageManager.cs#L319)
 
 ### SelectLanguage(string) {#selectlanguage-string}
 
@@ -433,7 +477,7 @@ public void SelectLanguage(string language)
 | --- | --- | --- |
 | `language` | [`string`](https://learn.microsoft.com/dotnet/api/system.string) | Language name, as written in the config. |
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Language/LanguageManager.cs#L64)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Language/LanguageManager.cs#L85)
 
 ### TryGetAudio(string, out AudioClip) {#trygetaudio-string-audioclip}
 
@@ -452,7 +496,7 @@ public bool TryGetAudio(string key, out AudioClip value)
 
 **Returns** [`bool`](https://learn.microsoft.com/dotnet/api/system.boolean) - True only when the current language has its own entry for the key.
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Language/LanguageManager.cs#L434)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Language/LanguageManager.cs#L483)
 
 ### TryGetSprite(string, out Sprite) {#trygetsprite-string-sprite}
 
@@ -471,7 +515,7 @@ public bool TryGetSprite(string key, out Sprite value)
 
 **Returns** [`bool`](https://learn.microsoft.com/dotnet/api/system.boolean) - True only when the current language has its own entry for the key.
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Language/LanguageManager.cs#L462)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Language/LanguageManager.cs#L511)
 
 ### TryGetText(string, out string) {#trygettext-string-string}
 
@@ -491,7 +535,7 @@ public bool TryGetText(string key, out string value)
 
 **Returns** [`bool`](https://learn.microsoft.com/dotnet/api/system.boolean) - True only when the current language has its own entry for the key.
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Language/LanguageManager.cs#L406)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Language/LanguageManager.cs#L455)
 
 ## Events
 
@@ -505,5 +549,5 @@ public event Action OnLanguageChanged
 
 **Returns** [`Action`](https://learn.microsoft.com/dotnet/api/system.action)
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Language/LanguageManager.cs#L57)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Language/LanguageManager.cs#L78)
 

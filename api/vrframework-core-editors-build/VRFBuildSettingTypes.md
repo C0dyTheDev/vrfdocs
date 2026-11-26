@@ -8,7 +8,7 @@ description: 'Finds every setting type an editor assembly defines.'
 
 # VRFBuildSettingTypes
 
-**Class** · namespace `VRFramework.Core.Editors.Build` · assembly `VRFramework.Core.Editors` · [view source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Editor/Build/VRFBuildSetting.cs#L148)
+**Class** · namespace `VRFramework.Core.Editors.Build` · assembly `VRFramework.Core.Editors` · [view source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Editor/Build/VRFBuildSetting.cs#L158)
 
 Finds every setting type an editor assembly defines.
 
@@ -30,7 +30,7 @@ public static IReadOnlyList<Type> All { get; }
 
 **Returns** `IReadOnlyList<Type>`
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Editor/Build/VRFBuildSetting.cs#L153)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Editor/Build/VRFBuildSetting.cs#L163)
 
 ## Methods
 
@@ -50,7 +50,7 @@ public static VRFBuildSetting Create(Type type)
 
 **Returns** [`VRFBuildSetting`](/api/vrframework-core-editors-build/VRFBuildSetting)
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Editor/Build/VRFBuildSetting.cs#L169)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Editor/Build/VRFBuildSetting.cs#L179)
 
 ### Invalidate() {#invalidate}
 
@@ -60,5 +60,5 @@ Forgets the cached type list, so a recompile is picked up.
 public static void Invalidate()
 ```
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Editor/Build/VRFBuildSetting.cs#L163)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Editor/Build/VRFBuildSetting.cs#L173)
 

@@ -56,7 +56,7 @@ public static Task Abort(string sessionId)
 
 **Returns** [`Task`](https://learn.microsoft.com/dotnet/api/system.threading.tasks.task)
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Editor/OpenCode/OpenCodeClient.cs#L182)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Editor/OpenCode/OpenCodeClient.cs#L188)
 
 ### Compact(string, string, string) {#compact-string-string-string}
 
@@ -77,7 +77,7 @@ public static Task<bool> Compact(string sessionId, string providerId, string mod
 
 **Returns** `Task<bool>`
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Editor/OpenCode/OpenCodeClient.cs#L191)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Editor/OpenCode/OpenCodeClient.cs#L197)
 
 ### CreateSession(string) {#createsession-string}
 
@@ -115,7 +115,7 @@ public static Task<bool> DeleteSession(string sessionId)
 
 **Returns** `Task<bool>` - True when the server confirmed it.
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Editor/OpenCode/OpenCodeClient.cs#L75)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Editor/OpenCode/OpenCodeClient.cs#L81)
 
 ### GetAllSessionStatus() {#getallsessionstatus}
 
@@ -127,7 +127,7 @@ public static Task<JObject> GetAllSessionStatus()
 
 **Returns** `Task<JObject>`
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Editor/OpenCode/OpenCodeClient.cs#L98)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Editor/OpenCode/OpenCodeClient.cs#L104)
 
 ### GetMessages(string) {#getmessages-string}
 
@@ -145,7 +145,7 @@ public static Task<JArray> GetMessages(string sessionId)
 
 **Returns** `Task<JArray>`
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Editor/OpenCode/OpenCodeClient.cs#L215)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Editor/OpenCode/OpenCodeClient.cs#L221)
 
 ### GetServerVersion() {#getserverversion}
 
@@ -157,7 +157,7 @@ public static Task<string> GetServerVersion()
 
 **Returns** `Task<string>`
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Editor/OpenCode/OpenCodeClient.cs#L364)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Editor/OpenCode/OpenCodeClient.cs#L370)
 
 ### GetSession(string) {#getsession-string}
 
@@ -175,7 +175,7 @@ public static Task<OpenCodeSessionInfo> GetSession(string sessionId)
 
 **Returns** `Task<OpenCodeSessionInfo>`
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Editor/OpenCode/OpenCodeClient.cs#L67)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Editor/OpenCode/OpenCodeClient.cs#L73)
 
 ### GetSessionStatus(string) {#getsessionstatus-string}
 
@@ -195,7 +195,7 @@ public static Task<JObject> GetSessionStatus(string sessionId)
 
 **Returns** `Task<JObject>`
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Editor/OpenCode/OpenCodeClient.cs#L92)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Editor/OpenCode/OpenCodeClient.cs#L98)
 
 ### GetTodos(string) {#gettodos-string}
 
@@ -213,7 +213,7 @@ public static Task<JArray> GetTodos(string sessionId)
 
 **Returns** `Task<JArray>`
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Editor/OpenCode/OpenCodeClient.cs#L221)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Editor/OpenCode/OpenCodeClient.cs#L227)
 
 ### ListAgents() {#listagents}
 
@@ -227,7 +227,7 @@ public static Task<List<OpenCodeAgentInfo>> ListAgents()
 
 **Returns** `Task<List<OpenCodeAgentInfo>>`
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Editor/OpenCode/OpenCodeClient.cs#L278)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Editor/OpenCode/OpenCodeClient.cs#L284)
 
 ### ListCommands() {#listcommands}
 
@@ -240,7 +240,7 @@ public static Task<List<OpenCodeCommandInfo>> ListCommands()
 
 **Returns** `Task<List<OpenCodeCommandInfo>>`
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Editor/OpenCode/OpenCodeClient.cs#L302)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Editor/OpenCode/OpenCodeClient.cs#L308)
 
 ### ListModels() {#listmodels}
 
@@ -254,7 +254,7 @@ public static Task<(List<OpenCodeModel> Models, string DefaultModelId)> ListMode
 
 **Returns** `Task<(List<OpenCodeModel> Models, string DefaultModelId)>`
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Editor/OpenCode/OpenCodeClient.cs#L326)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Editor/OpenCode/OpenCodeClient.cs#L332)
 
 ### ListPendingPermissions() {#listpendingpermissions}
 
@@ -268,7 +268,7 @@ public static Task<JArray> ListPendingPermissions()
 
 **Returns** `Task<JArray>`
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Editor/OpenCode/OpenCodeClient.cs#L233)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Editor/OpenCode/OpenCodeClient.cs#L239)
 
 ### ListPendingQuestions() {#listpendingquestions}
 
@@ -280,13 +280,18 @@ public static Task<JArray> ListPendingQuestions()
 
 **Returns** `Task<JArray>`
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Editor/OpenCode/OpenCodeClient.cs#L239)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Editor/OpenCode/OpenCodeClient.cs#L245)
 
 ### ListSessions() {#listsessions}
 
-Top-level sessions on the server, most recently used first. Sessions a subagent spawned
-are children of the conversation that started them and are left out - opening one on its
-own shows half a task with no context.
+This Unity project's top-level sessions, most recently used first. Sessions a subagent
+spawned are children of the conversation that started them and are left out - opening
+one on its own shows half a task with no context.
+The directory is what keeps other projects out. A Unity project with no git repository at
+its root lands in opencode's shared "global" project, so the server would otherwise list
+the chats of every such project on this machine. Those cannot work here: a session's
+events go to its own directory's instance while the event stream listens to this one, so
+a prompt sent to one runs in the other project and the transcript never moves.
 
 ```csharp
 public static Task<List<OpenCodeSessionInfo>> ListSessions()
@@ -294,7 +299,7 @@ public static Task<List<OpenCodeSessionInfo>> ListSessions()
 
 **Returns** `Task<List<OpenCodeSessionInfo>>`
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Editor/OpenCode/OpenCodeClient.cs#L49)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Editor/OpenCode/OpenCodeClient.cs#L54)
 
 ### RejectQuestion(string) {#rejectquestion-string}
 
@@ -312,7 +317,7 @@ public static Task<bool> RejectQuestion(string requestId)
 
 **Returns** `Task<bool>`
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Editor/OpenCode/OpenCodeClient.cs#L266)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Editor/OpenCode/OpenCodeClient.cs#L272)
 
 ### RenameSession(string, string) {#renamesession-string-string}
 
@@ -331,7 +336,7 @@ public static Task<bool> RenameSession(string sessionId, string title)
 
 **Returns** `Task<bool>`
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Editor/OpenCode/OpenCodeClient.cs#L81)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Editor/OpenCode/OpenCodeClient.cs#L87)
 
 ### ReplyToQuestion(string, IEnumerable\<IEnumerable\<string>>) {#replytoquestion-string-string}
 
@@ -351,7 +356,7 @@ public static Task<bool> ReplyToQuestion(string requestId, IEnumerable<IEnumerab
 
 **Returns** `Task<bool>`
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Editor/OpenCode/OpenCodeClient.cs#L255)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Editor/OpenCode/OpenCodeClient.cs#L261)
 
 ### RespondToPermission(string, string) {#respondtopermission-string-string}
 
@@ -370,7 +375,7 @@ public static Task<bool> RespondToPermission(string requestId, string reply)
 
 **Returns** `Task<bool>`
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Editor/OpenCode/OpenCodeClient.cs#L245)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Editor/OpenCode/OpenCodeClient.cs#L251)
 
 ### Revert(string, string) {#revert-string-string}
 
@@ -391,7 +396,7 @@ public static Task<OpenCodeSessionInfo> Revert(string sessionId, string messageI
 
 **Returns** `Task<OpenCodeSessionInfo>`
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Editor/OpenCode/OpenCodeClient.cs#L202)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Editor/OpenCode/OpenCodeClient.cs#L208)
 
 ### RunCommand(string, string, string, OpenCodePromptOptions, IEnumerable\<OpenCodeAttachment>) {#runcommand-string-string-string-opencodepromptoptions-opencodeattachment}
 
@@ -415,7 +420,7 @@ public static Task<bool> RunCommand(string sessionId, string command, string arg
 
 **Returns** `Task<bool>`
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Editor/OpenCode/OpenCodeClient.cs#L145)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Editor/OpenCode/OpenCodeClient.cs#L151)
 
 ### SendPrompt(string, string, OpenCodePromptOptions, IEnumerable\<OpenCodeAttachment>) {#sendprompt-string-string-opencodepromptoptions-opencodeattachment}
 
@@ -439,7 +444,7 @@ public static Task<bool> SendPrompt(string sessionId, string text, OpenCodePromp
 
 **Returns** `Task<bool>`
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Editor/OpenCode/OpenCodeClient.cs#L111)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Editor/OpenCode/OpenCodeClient.cs#L117)
 
 ### Unrevert(string) {#unrevert-string}
 
@@ -457,5 +462,5 @@ public static Task<OpenCodeSessionInfo> Unrevert(string sessionId)
 
 **Returns** `Task<OpenCodeSessionInfo>`
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Editor/OpenCode/OpenCodeClient.cs#L209)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Editor/OpenCode/OpenCodeClient.cs#L215)
 

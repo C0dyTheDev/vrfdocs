@@ -146,5 +146,5 @@ public void UpdateTransparencyMode(HighlightData data)
 | --- | --- | --- |
 | `data` | [`HighlightData`](/api/vrframework-interaction-runtime/HighlightData) | The renderer to update. |
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/Highlight.cs#L205)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/Highlight.cs#L218)
 

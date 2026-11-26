@@ -33,6 +33,7 @@ needs and registers it with **VRCore**.
 | Modules | **Progress Manager** | The scenario graph: blocks, steps and conditions |
 | Modules | **Minigame Manager** | Timed parts across several scenes |
 | Modules | **Movement Module** | Teleporting between Teleport Points |
+| Modules | **Recenter Watch** | A watch on the left wrist the trainee holds their right hand on to put themselves back in place - see [Player Recenter](/tutorials/additions/player-recenter#recenter-watch) |
 | Modules | **Speech Recognition Module** | Offline speech-to-text, so a step can be finished by speaking |
 | Modules | **Streaming Module** | The trainee's view, streamed to a trainer watching |
 
@@ -40,16 +41,19 @@ Each module is described in the **[Modules Overview](/tutorials/modules/modules-
 own page.
 
 > A card that lists **Requires** needs another module in the scene first - the Movement Module needs the
-> Interaction Module, for instance. There can be only one of each module in a scene, and one that is
+> Interaction Module, for instance. Add that one first; the card does not add it for you. There can be only one of each module in a scene, and one that is
 > already there is marked as installed.
 
 ### Components
 
-Ready-made objects: a **Grabbable Object**, a **Snap Drop Zone**, a **Trigger Area**, a **Localized
-Text**, a **Counter**, and so on. Drop a card onto an object in the hierarchy to set that object up, or
-add it on its own to get a new object with the components already configured.
+Your project's own **component setups**: a component, or a group of components, with the settings that
+make them work already filled in. Drop a card onto an object in the Scene view or the hierarchy to set
+that object up, or onto empty space to get a new object that already carries it.
 
-They are grouped by **Interaction**, **Audio**, **Localization**, **Flow** and **Camera**.
+The framework ships none - every card is one your team made. To make one, set a component up the way
+you want it, **right click** its header in the inspector and choose **Create Component Setup...**. You
+can also create one from **Assets** → **Create** → **VR Framework** → **Scene Builder** → **Component
+Setup**, and point it at a prefab or list the components it adds. Each setup names its own group.
 
 ### Assets
 
@@ -59,9 +63,10 @@ and videos import only.
 
 ### Scene Templates
 
-Reusable scene setups, saved out of a scene you already built.
+Reusable scene setups, saved out of a scene you already built. The framework ships none; the list is
+whatever your team saved.
 
-- **Add** merges the template's scene into yours and tops up any modules it is missing.
+- **Add to Scene** merges the template's scene into yours and tops up any modules it is missing.
 - **Replace Scene** wipes the open scene first, and asks before it does.
 - **Open Template Scene** is the only way to bring lighting and other scene-wide settings across.
 

@@ -42,9 +42,10 @@ Add any of them from the **[Scene Builder](/tutorials/getting-started/scene-buil
 ## Dependencies
 
 Modules are meant to stand alone, and most do. Where one genuinely needs another, the Scene Builder card
-says so and adds what is missing:
+lists it under **Requires** - add that module first:
 
 - **Movement** needs **Interaction** - it moves the rig, and aims with a hand.
+- The **Recenter Watch** needs **Interaction** - it sits on the rig's wrist.
 - **Minigame** reports its outcomes through **Mistake**, and fades through **Interaction**.
 - **Progress** plays its instructions through **Audio**, and reads its text through **Localization** when
   that module is in the scene.

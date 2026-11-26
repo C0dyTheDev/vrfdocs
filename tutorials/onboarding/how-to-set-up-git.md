@@ -94,7 +94,7 @@ Unity and development tools automatically generate thousands of temporary files,
 ### Our Standardized `.gitignore`
 In our company, **we use a standardized `.gitignore` file** tailored specifically to our project stack and Unity workflow to ensure consistency across all repositories.
 
-* **Where to find it:** The standard `.gitignore` is automatically included in our repository templates. When setting up a new project, always ensure this standardized file is copied into your repository root.
+* **Where to find it:** **VRFramework** → **Set Up Project for VR** fetches it into the project root for you. Make sure it is there before your first commit.
 * **Rule:** Do not modify the shared `.gitignore` rules without consulting **Michal Kulhánek**.
 
 
@@ -115,6 +115,8 @@ With your account linked, cloning repositories is fully automated:
 5. Click **Clone**.
    *(Fork will automatically use your saved GitLab PAT, so no extra authentication prompts will appear.)*
 	![Pasted image 20260728115912](/img/vault/Pasted%20image%2020260728115912.png)
+
+> **Opening a cloned VR Framework project:** the project's settings came with the clone, but a few things live only on each computer. Open the project in Unity, then **VRFramework** → **Set Up Project for VR** - it ticks only this machine's steps - and press **Run Selected**.
 ---
 ## Fetching Remote Changes (Check for Updates)
 **What it does:** Fetch checks the remote server (GitLab) to see if there are new commits, without altering your local files or work directory.

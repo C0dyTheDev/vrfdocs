@@ -74,7 +74,7 @@ public bool canBeGrabbed
 
 **Returns** [`bool`](https://learn.microsoft.com/dotnet/api/system.boolean)
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/GrabbableObject.cs#L174)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/GrabbableObject.cs#L176)
 
 ### canSwapHands {#canswaphands}
 
@@ -91,9 +91,11 @@ public bool canSwapHands
 
 ### coll {#coll}
 
-The object's collider, found at startup. Grabbing never changes what it is: a solid collider
-is stopped by what it meets while it is carried, and one authored as a trigger passes through
-the world instead. Both are held the same way.
+The object's collider, found at startup: the first one on the object or anywhere under it,
+since a hand reaches a collider on a child the same as one on the root (see [`For(Collider)`](/api/vrframework-interaction-runtime/GrabbableObject#for-collider)).
+Grabbing never changes what it is: a solid collider is stopped by what it meets while it is
+carried, and one authored as a trigger passes through the world instead. Both are held the
+same way.
 
 ```csharp
 [HideInInspector]
@@ -102,7 +104,7 @@ public Collider coll
 
 **Returns** [`Collider`](https://docs.unity3d.com/ScriptReference/Collider.html)
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/GrabbableObject.cs#L162)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/GrabbableObject.cs#L164)
 
 ### fingersNeededToGrab {#fingersneededtograb}
 
@@ -190,7 +192,7 @@ public List<GrabHand> grips
 
 **Returns** `List<GrabHand>`
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/GrabbableObject.cs#L172)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/GrabbableObject.cs#L174)
 
 ### gripTieDistance {#griptiedistance}
 
@@ -362,7 +364,7 @@ public bool HasGripToSpare { get; }
 
 **Returns** [`bool`](https://learn.microsoft.com/dotnet/api/system.boolean)
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/GrabbableObject.cs#L439)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/GrabbableObject.cs#L471)
 
 ### HasSomewhereToHold {#hassomewheretohold}
 
@@ -379,7 +381,7 @@ public bool HasSomewhereToHold { get; }
 
 **Returns** [`bool`](https://learn.microsoft.com/dotnet/api/system.boolean)
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/GrabbableObject.cs#L519)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/GrabbableObject.cs#L551)
 
 ### IsHeld {#isheld}
 
@@ -391,7 +393,7 @@ public bool IsHeld { get; }
 
 **Returns** [`bool`](https://learn.microsoft.com/dotnet/api/system.boolean)
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/GrabbableObject.cs#L423)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/GrabbableObject.cs#L455)
 
 ### PrimaryGrip {#primarygrip}
 
@@ -404,7 +406,7 @@ public GrabHand PrimaryGrip { get; }
 
 **Returns** [`GrabHand`](/api/vrframework-interaction-runtime/GrabHand)
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/GrabbableObject.cs#L429)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/GrabbableObject.cs#L461)
 
 ## Methods
 
@@ -424,7 +426,7 @@ public bool AcceptsGrabBy(Collider collider)
 
 **Returns** [`bool`](https://learn.microsoft.com/dotnet/api/system.boolean)
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/GrabbableObject.cs#L369)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/GrabbableObject.cs#L401)
 
 ### AttachPointFor(GrabHand, Vector3) {#attachpointfor-grabhand-vector3}
 
@@ -444,7 +446,7 @@ public Transform AttachPointFor(GrabHand hand, Vector3 from)
 
 **Returns** [`Transform`](https://docs.unity3d.com/ScriptReference/Transform.html)
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/GrabbableObject.cs#L358)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/GrabbableObject.cs#L390)
 
 ### CanBeGrabbed() {#canbegrabbed}
 
@@ -456,7 +458,7 @@ public virtual bool CanBeGrabbed()
 
 **Returns** [`bool`](https://learn.microsoft.com/dotnet/api/system.boolean) - True when a hand may pick the object up right now.
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/GrabbableObject.cs#L559)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/GrabbableObject.cs#L591)
 
 ### CanBeGrabbedBy(GrabHand) {#canbegrabbedby-grabhand}
 
@@ -475,7 +477,7 @@ public bool CanBeGrabbedBy(GrabHand hand)
 
 **Returns** [`bool`](https://learn.microsoft.com/dotnet/api/system.boolean) - True when this hand may pick the object up right now.
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/GrabbableObject.cs#L572)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/GrabbableObject.cs#L604)
 
 ### ChooseGripPoint(GrabHand, Vector3) {#choosegrippoint-grabhand-vector3}
 
@@ -500,7 +502,7 @@ public GripPoint ChooseGripPoint(GrabHand hand, Vector3 from)
 
 **Returns** [`GripPoint`](/api/vrframework-interaction-runtime/GripPoint) - The grip point to use, or null when the object has none this hand may take.
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/GrabbableObject.cs#L314)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/GrabbableObject.cs#L346)
 
 ### CollectGrabColliders(List\<Collider>) {#collectgrabcolliders-collider}
 
@@ -521,7 +523,7 @@ public void CollectGrabColliders(List<Collider> into)
 | --- | --- | --- |
 | `into` | `List<Collider>` | List filled with the colliders. Cleared first. |
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/GrabbableObject.cs#L389)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/GrabbableObject.cs#L421)
 
 ### CopySettingsFrom(GrabbableObject) {#copysettingsfrom-grabbableobject}
 
@@ -538,7 +540,7 @@ public void CopySettingsFrom(GrabbableObject other)
 | --- | --- | --- |
 | `other` | [`GrabbableObject`](/api/vrframework-interaction-runtime/GrabbableObject) | Grabbable to copy from. Null does nothing. |
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/GrabbableObject.cs#L280)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/GrabbableObject.cs#L312)
 
 ### For(Collider) {#for-collider}
 
@@ -558,7 +560,7 @@ public static GrabbableObject For(Collider collider)
 
 **Returns** [`GrabbableObject`](/api/vrframework-interaction-runtime/GrabbableObject)
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/GrabbableObject.cs#L417)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/GrabbableObject.cs#L449)
 
 ### Grabbed(GrabHand) {#grabbed-grabhand}
 
@@ -575,7 +577,7 @@ public void Grabbed(GrabHand grabHand)
 | --- | --- | --- |
 | `grabHand` | [`GrabHand`](/api/vrframework-interaction-runtime/GrabHand) | Hand taking the object. |
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/GrabbableObject.cs#L465)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/GrabbableObject.cs#L497)
 
 ### HasSomewhereToHoldFor(GrabHand) {#hassomewheretoholdfor-grabhand}
 
@@ -599,7 +601,7 @@ public bool HasSomewhereToHoldFor(GrabHand hand)
 
 **Returns** [`bool`](https://learn.microsoft.com/dotnet/api/system.boolean)
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/GrabbableObject.cs#L545)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/GrabbableObject.cs#L577)
 
 ### IsHeldBy(GrabHand) {#isheldby-grabhand}
 
@@ -617,7 +619,7 @@ public bool IsHeldBy(GrabHand hand)
 
 **Returns** [`bool`](https://learn.microsoft.com/dotnet/api/system.boolean)
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/GrabbableObject.cs#L433)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/GrabbableObject.cs#L465)
 
 ### OnGrabbed(GrabHand) {#ongrabbed-grabhand}
 
@@ -633,7 +635,7 @@ protected virtual void OnGrabbed(GrabHand grabHand)
 | --- | --- | --- |
 | `grabHand` | [`GrabHand`](/api/vrframework-interaction-runtime/GrabHand) | Hand that took the object. |
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/GrabbableObject.cs#L579)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/GrabbableObject.cs#L611)
 
 ### OnReleased() {#onreleased}
 
@@ -643,7 +645,7 @@ Override to react to this object being let go.
 protected virtual void OnReleased()
 ```
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/GrabbableObject.cs#L585)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/GrabbableObject.cs#L617)
 
 ### Released(GrabHand) {#released-grabhand}
 
@@ -660,7 +662,7 @@ public void Released(GrabHand grabHand = null)
 | --- | --- | --- |
 | `grabHand` | [`GrabHand`](/api/vrframework-interaction-runtime/GrabHand) | Hand letting go, or null for a release that names no hand. |
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/GrabbableObject.cs#L488)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/GrabbableObject.cs#L520)
 
 ### ReleaseObject() {#releaseobject}
 
@@ -670,5 +672,5 @@ Makes every hand holding this object let go of it. Does nothing when it is not h
 public void ReleaseObject()
 ```
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/GrabbableObject.cs#L444)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/GrabbableObject.cs#L476)
 

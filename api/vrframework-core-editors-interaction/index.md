@@ -17,4 +17,6 @@ sidebar_position: 0
 | [`GrabPoseHandles`](/api/vrframework-core-editors-interaction/GrabPoseHandles) | Draws the hand's bones in the scene view so a grip can be posed by grabbing them directly. |
 | [`GripPointEditor`](/api/vrframework-core-editors-interaction/GripPointEditor) | Inspector for GripPoint/api/vrframework-interaction-runtime/GripPoint, and the whole of authoring a hand pose. |
 | [`GripSequenceEditor`](/api/vrframework-core-editors-interaction/GripSequenceEditor) | Inspector for GripSequence/api/vrframework-interaction-runtime/GripSequence. |
+| [`HandHighlightAuthoring`](/api/vrframework-core-editors-interaction/HandHighlightAuthoring) | Builds and edits HandHighlight/api/vrframework-interaction-runtime/HandHighlights: the object under a grabbable, the hand model under that, and the highlight that draws it. |
+| [`HandHighlightEditor`](/api/vrframework-core-editors-interaction/HandHighlightEditor) | Inspector for HandHighlight/api/vrframework-interaction-runtime/HandHighlight: which model is shown, its pose, and when it is drawn. |
 

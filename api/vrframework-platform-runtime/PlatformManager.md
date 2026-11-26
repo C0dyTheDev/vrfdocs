@@ -76,6 +76,16 @@ public float gameTime
 
 [View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Platform/PlatformManager.cs#L40)
 
+### infoText {#infotext}
+
+```csharp
+public string infoText
+```
+
+**Returns** [`string`](https://learn.microsoft.com/dotnet/api/system.string)
+
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Platform/PlatformManager.cs#L46)
+
 ### maxGameTime {#maxgametime}
 
 The time budget for the session, in seconds.
@@ -101,6 +111,16 @@ public PlatformData platformData
 
 [View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Platform/PlatformManager.cs#L35)
 
+### reportQueue {#reportqueue}
+
+```csharp
+public ReportQueue reportQueue
+```
+
+**Returns** [`ReportQueue`](/api/vrframework-platform-runtime/ReportQueue)
+
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Platform/PlatformManager.cs#L48)
+
 ### reportSettings {#reportsettings}
 
 How reports are packaged and how hard delivery is retried.
@@ -112,6 +132,26 @@ public ReportSettings reportSettings
 **Returns** [`ReportSettings`](/api/vrframework-platform-runtime/ReportSettings)
 
 [View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Platform/PlatformManager.cs#L30)
+
+### reportsSent {#reportssent}
+
+```csharp
+public int reportsSent
+```
+
+**Returns** [`int`](https://learn.microsoft.com/dotnet/api/system.int32)
+
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Platform/PlatformManager.cs#L47)
+
+### sessionEnded {#sessionended}
+
+```csharp
+public bool sessionEnded
+```
+
+**Returns** [`bool`](https://learn.microsoft.com/dotnet/api/system.boolean)
+
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Platform/PlatformManager.cs#L49)
 
 ## Properties
 
@@ -149,14 +189,14 @@ Ends the session as passed, for a UnityEvent that has to finish the app early.
 public void ApplicationEnd()
 ```
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Platform/PlatformManager.cs#L426)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Platform/PlatformManager.cs#L444)
 
 ### ApplicationEndC(bool) {#applicationendc-boolean}
 
 Gathers the results, sends the final report to the platform and ends the session.
 
 ```csharp
-public IEnumerator ApplicationEndC(bool gameTimeRanOut = false)
+public virtual IEnumerator ApplicationEndC(bool gameTimeRanOut = false)
 ```
 
 **Parameters**
@@ -167,7 +207,7 @@ public IEnumerator ApplicationEndC(bool gameTimeRanOut = false)
 
 **Returns** [`IEnumerator`](https://learn.microsoft.com/dotnet/api/system.collections.ienumerator)
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Platform/PlatformManager.cs#L435)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Platform/PlatformManager.cs#L453)
 
 ### ApplyParameterDefaults() {#applyparameterdefaults}
 
@@ -177,7 +217,7 @@ Seeds every parameter with its configured default until the platform overrides i
 protected virtual void ApplyParameterDefaults()
 ```
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Platform/PlatformManager.cs#L175)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Platform/PlatformManager.cs#L193)
 
 ### BuildEnvelope(string, int) {#buildenvelope-string-int32}
 
@@ -199,7 +239,7 @@ protected virtual string BuildEnvelope(string reportBody, int ordinal)
 
 **Returns** [`string`](https://learn.microsoft.com/dotnet/api/system.string)
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Platform/PlatformManager.cs#L511)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Platform/PlatformManager.cs#L529)
 
 ### CompleteSession(bool) {#completesession-boolean}
 
@@ -216,7 +256,7 @@ public void CompleteSession(bool success)
 | --- | --- | --- |
 | `success` | [`bool`](https://learn.microsoft.com/dotnet/api/system.boolean) | Whether the session counts as passed. |
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Platform/PlatformManager.cs#L130)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Platform/PlatformManager.cs#L148)
 
 ### ContributeSessionValues() {#contributesessionvalues}
 
@@ -229,7 +269,7 @@ with [`SetValue(string, object)`](/api/vrframework-core-runtime/PlatformReport#s
 protected virtual void ContributeSessionValues()
 ```
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Platform/PlatformManager.cs#L464)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Platform/PlatformManager.cs#L482)
 
 ### GetLanguage() {#getlanguage}
 
@@ -242,7 +282,7 @@ public string GetLanguage()
 
 **Returns** [`string`](https://learn.microsoft.com/dotnet/api/system.string) - The language name, or null when neither names one.
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Platform/PlatformManager.cs#L109)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Platform/PlatformManager.cs#L127)
 
 ### GetParameter(string) {#getparameter-string}
 
@@ -260,7 +300,7 @@ public string GetParameter(string name)
 
 **Returns** [`string`](https://learn.microsoft.com/dotnet/api/system.string) - The value, or null when no such parameter is defined.
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Platform/PlatformManager.cs#L87)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Platform/PlatformManager.cs#L105)
 
 ### LoadBuildSettings() {#loadbuildsettings}
 
@@ -272,7 +312,7 @@ protected virtual IEnumerator LoadBuildSettings()
 
 **Returns** [`IEnumerator`](https://learn.microsoft.com/dotnet/api/system.collections.ienumerator)
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Platform/PlatformManager.cs#L314)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Platform/PlatformManager.cs#L332)
 
 ### OnCleanup() {#oncleanup}
 
@@ -282,7 +322,27 @@ Drops the progress and minigame subscriptions and unregisters the module.
 public override void OnCleanup()
 ```
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Platform/PlatformManager.cs#L292)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Platform/PlatformManager.cs#L310)
+
+### OnCompletionFinished() {#oncompletionfinished}
+
+Raises [`CompletionFinished`](/api/vrframework-platform-runtime/PlatformManager#completionfinished). Override to act once the session is over.
+
+```csharp
+protected void OnCompletionFinished()
+```
+
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Platform/PlatformManager.cs#L97)
+
+### OnCompletionStarted() {#oncompletionstarted}
+
+Raises [`CompletionStarted`](/api/vrframework-platform-runtime/PlatformManager#completionstarted). Override to act as session completion begins.
+
+```csharp
+protected void OnCompletionStarted()
+```
+
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Platform/PlatformManager.cs#L91)
 
 ### OnInit() {#oninit}
 
@@ -294,7 +354,17 @@ down in favour of the one already running.
 public override void OnInit()
 ```
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Platform/PlatformManager.cs#L143)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Platform/PlatformManager.cs#L161)
+
+### OnSessionInitialized() {#onsessioninitialized}
+
+Raises [`SessionInitialized`](/api/vrframework-platform-runtime/PlatformManager#sessioninitialized). Override to act on the finished handshake.
+
+```csharp
+protected void OnSessionInitialized()
+```
+
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Platform/PlatformManager.cs#L85)
 
 ### OnTimeLimitExceeded() {#ontimelimitexceeded}
 
@@ -304,7 +374,7 @@ The session ran past its time budget. Records the outcome as "not in time" and e
 protected virtual void OnTimeLimitExceeded()
 ```
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Platform/PlatformManager.cs#L229)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Platform/PlatformManager.cs#L247)
 
 ### ParsePlatformData() {#parseplatformdata}
 
@@ -316,7 +386,7 @@ protected virtual bool ParsePlatformData()
 
 **Returns** [`bool`](https://learn.microsoft.com/dotnet/api/system.boolean) - True when the app was launched by the platform
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Platform/PlatformManager.cs#L350)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Platform/PlatformManager.cs#L368)
 
 ### SendReport() {#sendreport}
 
@@ -328,7 +398,7 @@ sends them one at a time in the order they were made.
 public void SendReport()
 ```
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Platform/PlatformManager.cs#L477)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Platform/PlatformManager.cs#L495)
 
 ### SetInfoText(string) {#setinfotext-string}
 
@@ -344,7 +414,7 @@ public void SetInfoText(string text)
 | --- | --- | --- |
 | `text` | [`string`](https://learn.microsoft.com/dotnet/api/system.string) | Text to report. |
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Platform/PlatformManager.cs#L120)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Platform/PlatformManager.cs#L138)
 
 ### StartMeasuringTime() {#startmeasuringtime}
 
@@ -363,7 +433,7 @@ so the platform never hears the scene is finished before it has the results.
 public void ThisSceneEnd()
 ```
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Platform/PlatformManager.cs#L525)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Platform/PlatformManager.cs#L543)
 
 ## Events
 

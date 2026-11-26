@@ -32,7 +32,10 @@ several **End** steps but only one **Start**.
 ![ProgressManagerExample](/img/vault/ProgressManagerExample.png)
 
 - **Start Block** - where the process begins.
-- **End Sound Key** - the sound played when the process finishes, by localisation key.
+- **Start Delay** - how long after the scene starts the first step runs, so everything in the scene has
+  finished starting up. Set per scene; one second suits most apps, a heavy scene may want more.
+- **End Sound Key** - the sound played when the process finishes, by localisation key - or a plain clip
+  when the scene has no Localization module.
 - **Step Queue** - not a setting but a live view of what is pending, which is worth watching in Play mode.
 
 The manager can be started and stopped from events, and it says when the process has finished.
@@ -76,7 +79,7 @@ the work.
 | Setting | What it does |
 | --- | --- |
 | **Step Name** | What this step is. It renames the object in the hierarchy too, keeping its `[block-step]` number |
-| **Instruction Key** | The audio played when the step starts, by localisation key - usually the instruction |
+| **Instruction Key** | The audio played when the step starts, by localisation key - usually the instruction. A plain clip when the scene has no Localization module |
 
 **Completion**
 
@@ -114,7 +117,7 @@ That is why the routing components look the way they do.
 
 ![ConstantEnqueueExample](/img/vault/ConstantEnqueueExample.png)
 
-On a step with a blue route out of it.
+On a step with a cyan route out of it.
 
 - **Block To Enqueue** - the block this route leads to.
 - **Delete Step Queue** - clear what is pending before queueing it. Use it when the new block replaces

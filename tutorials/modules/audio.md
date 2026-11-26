@@ -16,25 +16,29 @@ that does not name a source of its own.
 
 ![AudioManagerExample](/img/vault/AudioManagerExample.png)
 
-**Start Volume** is where the app's volume begins.
+- **Default Source** - the AudioSource that plays anything that does not name one of its own.
+- **Success Sound** - what a [Progress](/tutorials/modules/progress) step plays when it is completed.
+- **Set System Volume On Start** and **Start Volume** - set the headset's media volume when the app
+  starts, from 0 to 1. Not applied in the editor.
 
 ## Playing something
 
-Use the **Play Audio** component - the **Audio Emitter** card in the Scene Builder gives you one on an
-AudioSource already set to 3D and silent on start.
+Add the **Play Audio** component to an object.
 
 ![PlayAudioScript](/img/vault/PlayAudioScript.png)
 
-- **Audio** - which sound, by **localisation key**. Press the big button to pick one from the audio list;
-  you can filter, and see which file belongs to which key.
-- **Use Custom Audio Source** - play through the AudioSource on this object rather than the module's
-  default one. Use it for anything that should come from a place in the room: a machine, a radio, a door.
+- **Audio** - which sound. With the [Localization](/tutorials/modules/localization) module in the scene
+  it is a **localisation key**: press the big button to pick one from the audio list, filter it, and see
+  which file belongs to which key. Without that module it is a plain audio clip.
+- **Use Custom Audio Source** - play through the AudioSource in **Custom Audio Source** rather than the
+  module's default one. Use it for anything that should come from a place in the room: a machine, a
+  radio, a door.
 - **After Audio** - fires when the clip has finished.
 
 Call **Play()** from any event.
 
-> Sounds are addressed by **key**, not by clip, so the same step plays Czech or English audio without the
-> scene knowing which. The keys live in the audio list of the
+> With the Localization module, sounds are addressed by **key**, not by clip, so the same step plays
+> Czech or English audio without the scene knowing which. The keys live in the audio list of the
 > [Localization](/tutorials/modules/localization) module. A sound that never needs translating goes in
 > the same list as an untranslated entry.
 

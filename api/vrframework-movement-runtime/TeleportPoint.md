@@ -8,7 +8,7 @@ description: 'A marked place the player is allowed to stand, and may choose to.'
 
 # TeleportPoint
 
-**Class** · namespace `VRFramework.Movement.Runtime` · assembly `VRFramework.Movement.Runtime` · [view source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Movement/TeleportPoint.cs#L20)
+**Class** · namespace `VRFramework.Movement.Runtime` · assembly `VRFramework.Movement.Runtime` · [view source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Movement/TeleportPoint.cs#L25)
 
 A marked place the player is allowed to stand, and may choose to. A
 [`PlayerRecenter`](/api/vrframework-interaction-runtime/PlayerRecenter) that shows itself: it is the same "put the player here", so it
@@ -18,6 +18,10 @@ Being a recenter means a teleport point is also a valid target for a scripted
 [`Recenter(Component, bool)`](/api/vrframework-core-runtime/IInteractionService#recenter-component-boolean), and that ticking Play On Start is how a
 scene says which point the player begins at. Arrival is reported through the inherited
 `AfterRecenter`, whichever way the player got here.
+
+Whether the player may come here is up to the [`ITeleportGate`](/api/vrframework-movement-runtime/ITeleportGate)s on the same
+GameObject - a [`TeleportLock`](/api/vrframework-movement-runtime/TeleportLock), or a scene's own rule. A point with none is
+always open.
 
 ```csharp
 public class TeleportPoint : PlayerRecenter
@@ -37,7 +41,7 @@ public UnityEvent OnDeselect
 
 **Returns** [`UnityEvent`](https://docs.unity3d.com/ScriptReference/Events.UnityEvent.html)
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Movement/TeleportPoint.cs#L87)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Movement/TeleportPoint.cs#L95)
 
 ### OnSelect {#onselect}
 
@@ -50,7 +54,7 @@ public UnityEvent OnSelect
 
 **Returns** [`UnityEvent`](https://docs.unity3d.com/ScriptReference/Events.UnityEvent.html)
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Movement/TeleportPoint.cs#L84)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Movement/TeleportPoint.cs#L92)
 
 ## Properties
 
@@ -66,7 +70,7 @@ public Vector3 ArcTarget { get; }
 
 **Returns** [`Vector3`](https://docs.unity3d.com/ScriptReference/Vector3.html)
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Movement/TeleportPoint.cs#L105)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Movement/TeleportPoint.cs#L113)
 
 ### IsSelected {#isselected}
 
@@ -78,7 +82,7 @@ public bool IsSelected { get; }
 
 **Returns** [`bool`](https://learn.microsoft.com/dotnet/api/system.boolean)
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Movement/TeleportPoint.cs#L95)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Movement/TeleportPoint.cs#L103)
 
 ### StandPosition {#standposition}
 
@@ -90,5 +94,5 @@ public Vector3 StandPosition { get; }
 
 **Returns** [`Vector3`](https://docs.unity3d.com/ScriptReference/Vector3.html)
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Movement/TeleportPoint.cs#L98)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Movement/TeleportPoint.cs#L106)
 

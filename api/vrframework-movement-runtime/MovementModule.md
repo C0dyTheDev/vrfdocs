@@ -102,7 +102,7 @@ public override void OnInit()
 ### TeleportTo(Component) {#teleportto-component}
 
 Moves the player to a standing place, as if they had aimed at it. Ignores
-[`CanTeleport`](/api/vrframework-core-runtime/IMovementService#canteleport), since the caller is the one deciding.
+[`CanTeleport`](/api/vrframework-core-runtime/IMovementService#canteleport) and any gate on the point, since the caller is the one deciding.
 
 ```csharp
 public void TeleportTo(Component destination)

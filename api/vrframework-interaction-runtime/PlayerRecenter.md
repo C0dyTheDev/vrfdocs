@@ -111,15 +111,14 @@ to face a wall is visible while authoring rather than in the headset. Drawn whet
 not the point is selected: a marker turned the wrong way looks exactly like a right one,
 and several of them are only comparable side by side.
 
-It shows the facing of a recenter that turns the player - the startup recenter, and
-a scripted one asked to rotate. A player who walks here by teleport keeps whichever
-way they were already looking.
+It shows the facing of a recenter that turns the player - the startup recenter, a
+teleport to the point, and a scripted one asked to rotate.
 
 ```csharp
 protected virtual void OnDrawGizmos()
 ```
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/PlayerRecenter.cs#L319)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/PlayerRecenter.cs#L330)
 
 ### Recenter(bool, float, bool) {#recenter-boolean-single-boolean}
 
@@ -139,7 +138,7 @@ public void Recenter(bool doRotation, float fadeSeconds, bool withLogo = true)
 | `fadeSeconds` | [`float`](https://learn.microsoft.com/dotnet/api/system.single) | How long the view takes to go black before the move, and to clear after it. |
 | `withLogo` | [`bool`](https://learn.microsoft.com/dotnet/api/system.boolean) | Whether the logo comes up over the black. False for a blink too short to read it. |
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/PlayerRecenter.cs#L129)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/PlayerRecenter.cs#L141)
 
 ### Recenter(bool) {#recenter-boolean}
 
@@ -157,7 +156,7 @@ public void Recenter(bool doRotation)
 | --- | --- | --- |
 | `doRotation` | [`bool`](https://learn.microsoft.com/dotnet/api/system.boolean) | Whether the player is also turned to face this transform's forward direction. |
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/PlayerRecenter.cs#L116)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/PlayerRecenter.cs#L128)
 
 ### RecenterCor(bool, bool, float, bool) {#recentercor-boolean-boolean-single-boolean}
 
@@ -178,7 +177,7 @@ public IEnumerator RecenterCor(bool doRotation, bool overrideSetPlayerHeight = f
 
 **Returns** [`IEnumerator`](https://learn.microsoft.com/dotnet/api/system.collections.ienumerator) - A coroutine that completes once the view has faded back in.
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/PlayerRecenter.cs#L177)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/PlayerRecenter.cs#L189)
 
 ### RecenterCorStart(bool) {#recentercorstart-boolean}
 
@@ -200,5 +199,18 @@ public IEnumerator RecenterCorStart(bool doRotation)
 
 **Returns** [`IEnumerator`](https://learn.microsoft.com/dotnet/api/system.collections.ienumerator) - A coroutine that completes once the view has faded in.
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/PlayerRecenter.cs#L228)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/PlayerRecenter.cs#L240)
+
+### Reset() {#reset}
+
+Fills in the scene's rig as the component is added, so it does not have to be dragged in.
+A scene only ever has one XR Origin, so there is nothing to choose between. An origin in
+another scene is left alone: a recenter added while editing a prefab cannot hold a
+reference to the open scene's rig, and falls back to the lookup in TrackingSpace.
+
+```csharp
+protected virtual void Reset()
+```
+
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/PlayerRecenter.cs#L94)
 

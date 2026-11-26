@@ -187,7 +187,7 @@ public IReadOnlyDictionary<string, Quaternion> RestShape { get; }
 
 **Returns** `IReadOnlyDictionary<string, Quaternion>`
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/HandVisualSolver.cs#L338)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/HandVisualSolver.cs#L359)
 
 ## Methods
 
@@ -210,7 +210,7 @@ public int ApplyBones(IReadOnlyList<PosedBone> shape)
 
 **Returns** [`int`](https://learn.microsoft.com/dotnet/api/system.int32) - How many bones were written.
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/HandVisualSolver.cs#L446)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/HandVisualSolver.cs#L474)
 
 ### ApplyPose(HandPose, HandType?) {#applypose-handpose-handtype}
 
@@ -230,7 +230,7 @@ public int ApplyPose(HandPose pose, HandType? side = null)
 
 **Returns** [`int`](https://learn.microsoft.com/dotnet/api/system.int32) - How many bones were written.
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/HandVisualSolver.cs#L523)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/HandVisualSolver.cs#L698)
 
 ### ApplyPoseFrom(Transform) {#applyposefrom-transform}
 
@@ -247,7 +247,7 @@ public void ApplyPoseFrom(Transform poseRoot)
 | --- | --- | --- |
 | `poseRoot` | [`Transform`](https://docs.unity3d.com/ScriptReference/Transform.html) | Root of the hierarchy the pose is read from. |
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/HandVisualSolver.cs#L406)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/HandVisualSolver.cs#L427)
 
 ### CancelAutoPose() {#cancelautopose}
 
@@ -257,7 +257,7 @@ Drops a pending solve, for a grab that ended before the frame did.
 public void CancelAutoPose()
 ```
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/HandVisualSolver.cs#L258)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/HandVisualSolver.cs#L279)
 
 ### CapturePose(HandPose, HandType?) {#capturepose-handpose-handtype}
 
@@ -278,7 +278,7 @@ public void CapturePose(HandPose pose, HandType? side = null)
 | `pose` | [`HandPose`](/api/vrframework-interaction-runtime/HandPose) | Asset to write into. |
 | `side` | `HandType?` | Which side of the asset to fill. Defaults to this hand's own side. |
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/HandVisualSolver.cs#L481)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/HandVisualSolver.cs#L656)
 
 ### ClosedShape() {#closedshape}
 
@@ -291,7 +291,7 @@ public HandPose ClosedShape()
 
 **Returns** [`HandPose`](/api/vrframework-interaction-runtime/HandPose) - The pose, or null when the hand has no fingers mapped to build one from.
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/HandVisualSolver.cs#L307)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/HandVisualSolver.cs#L328)
 
 ### ForgetGeneratedFist() {#forgetgeneratedfist}
 
@@ -301,7 +301,25 @@ Forgets the built fist, so the next grab builds it again. For the pose editor.
 public void ForgetGeneratedFist()
 ```
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/HandVisualSolver.cs#L330)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/HandVisualSolver.cs#L351)
+
+### IsFingerConstrained(FingerType) {#isfingerconstrained-fingertype}
+
+Whether one finger is held back from closing past an authored pose.
+
+```csharp
+public bool IsFingerConstrained(FingerType fingerType)
+```
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `fingerType` | [`FingerType`](/api/vrframework-interaction-runtime/FingerType) | Finger to ask about. |
+
+**Returns** [`bool`](https://learn.microsoft.com/dotnet/api/system.boolean)
+
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/HandVisualSolver.cs#L636)
 
 ### IsFingerLocked(FingerType) {#isfingerlocked-fingertype}
 
@@ -319,7 +337,7 @@ public bool IsFingerLocked(FingerType fingerType)
 
 **Returns** [`bool`](https://learn.microsoft.com/dotnet/api/system.boolean) - True when it is frozen, and false when it is following the tracking or is not mapped.
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/HandVisualSolver.cs#L551)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/HandVisualSolver.cs#L726)
 
 ### LockAllFingers() {#lockallfingers}
 
@@ -329,7 +347,7 @@ Freezes every finger where it stands.
 public void LockAllFingers()
 ```
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/HandVisualSolver.cs#L583)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/HandVisualSolver.cs#L760)
 
 ### LockFinger(FingerType) {#lockfinger-fingertype}
 
@@ -345,7 +363,7 @@ public void LockFinger(FingerType fingerType)
 | --- | --- | --- |
 | `fingerType` | [`FingerType`](/api/vrframework-interaction-runtime/FingerType) | Finger to freeze. |
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/HandVisualSolver.cs#L560)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/HandVisualSolver.cs#L735)
 
 ### RequestAutoPose(GrabbableObject) {#requestautopose-grabbableobject}
 
@@ -363,21 +381,52 @@ public bool RequestAutoPose(GrabbableObject grabbable)
 
 **Returns** [`bool`](https://learn.microsoft.com/dotnet/api/system.boolean) - False when the hand has nothing to close towards, so the caller can fall back.
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/HandVisualSolver.cs#L226)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/HandVisualSolver.cs#L247)
+
+### TakeShape(IReadOnlyList\<PosedBone>, PoseFreedom) {#takeshape-posedbone-posefreedom}
+
+Puts the hand into an authored shape, each finger keeping as much of it as it is told to.
+
+A locked finger is written once and frozen. A free one is left to the tracking. A constrained
+one is left to the tracking too, and every frame after the tracking is copied each of its
+joints is turned back to the bend the pose gives it if the player has closed it further - so
+the finger can lift off what it holds and cannot sink into it.
+
+With every finger locked the whole pose is locked and nothing is read from the tracking,
+which is exactly what taking an authored pose did before fingers could be freed.
+
+Which way a joint closes is read off this hand's open shape and its fist, both fixed, never
+off the tracked hand - at the moment of a grab the player's fingers are already closed, and
+often already inside the object.
+
+```csharp
+public int TakeShape(IReadOnlyList<PosedBone> shape, PoseFreedom freedom)
+```
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `shape` | `IReadOnlyList<PosedBone>` | The authored rotations, by bone name. |
+| `freedom` | [`PoseFreedom`](/api/vrframework-interaction-runtime/PoseFreedom) | What each finger keeps of the shape. Null locks them all. |
+
+**Returns** [`int`](https://learn.microsoft.com/dotnet/api/system.int32) - How many bones the shape now holds or limits.
+
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/HandVisualSolver.cs#L520)
 
 ### UnlockAllFingers() {#unlockallfingers}
 
-Lets every finger follow the tracked hand again.
+Lets every finger follow the tracked hand again, with no limit on any of them.
 
 ```csharp
 public void UnlockAllFingers()
 ```
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/HandVisualSolver.cs#L589)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/HandVisualSolver.cs#L766)
 
 ### UnlockFinger(FingerType) {#unlockfinger-fingertype}
 
-Lets one finger follow the tracked hand again.
+Lets one finger follow the tracked hand again, and drops any limit it was held to.
 
 ```csharp
 public void UnlockFinger(FingerType fingerType)
@@ -389,5 +438,5 @@ public void UnlockFinger(FingerType fingerType)
 | --- | --- | --- |
 | `fingerType` | [`FingerType`](/api/vrframework-interaction-runtime/FingerType) | Finger to release. |
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/HandVisualSolver.cs#L572)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Interaction/HandVisualSolver.cs#L747)
 

@@ -8,7 +8,7 @@ description: 'Checks for and installs newer opencode releases.'
 
 # OpenCodeUpdater
 
-**Class** · namespace `VRFramework.Core.Editors.OpenCode` · assembly `VRFramework.Core.Editors` · [view source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Editor/OpenCode/OpenCodeUpdater.cs#L23)
+**Class** · namespace `VRFramework.Core.Editors.OpenCode` · assembly `VRFramework.Core.Editors` · [view source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Editor/OpenCode/OpenCodeUpdater.cs#L28)
 
 Checks for and installs newer opencode releases.
 The framework's setup installs opencode once and never again, and opencode ships fixes
@@ -20,6 +20,11 @@ is also why opencode's own "upgrade" command is not used - it would be replacing
 Instead the update goes through whatever put the binary there: npm for an npm install, the
 framework's installer for one in ~/.opencode/bin, and opencode's upgrade command only as a
 last resort for anything else.
+Stopping the server does not always free the file. Unity's MCP bridge hashes the binary of
+every client that connects, the first time it sees that file in an editor session, and
+holds it open without delete sharing while it does. The window's own connect triggers that,
+and hashing opencode takes about 15 seconds, so an update clicked soon after the window
+opens fails with EBUSY. The lock clears by itself, which is why a locked install is retried.
 
 ```csharp
 public static class OpenCodeUpdater
@@ -39,7 +44,7 @@ public static bool IsUpdating { get; }
 
 **Returns** [`bool`](https://learn.microsoft.com/dotnet/api/system.boolean)
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Editor/OpenCode/OpenCodeUpdater.cs#L31)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Editor/OpenCode/OpenCodeUpdater.cs#L45)
 
 ## Methods
 
@@ -53,7 +58,26 @@ public static Task<string> GetLatestVersion()
 
 **Returns** `Task<string>`
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Editor/OpenCode/OpenCodeUpdater.cs#L34)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Editor/OpenCode/OpenCodeUpdater.cs#L48)
+
+### IsFileLocked(string) {#isfilelocked-string}
+
+Whether an install failed on a file something else had open, rather than for a reason
+that waiting will not change. npm reports it as EBUSY or EPERM, PowerShell in words.
+
+```csharp
+public static bool IsFileLocked(string log)
+```
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `log` | [`string`](https://learn.microsoft.com/dotnet/api/system.string) |  |
+
+**Returns** [`bool`](https://learn.microsoft.com/dotnet/api/system.boolean)
+
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Editor/OpenCode/OpenCodeUpdater.cs#L121)
 
 ### IsNewer(string, string) {#isnewer-string-string}
 
@@ -72,7 +96,7 @@ public static bool IsNewer(string candidate, string current)
 
 **Returns** [`bool`](https://learn.microsoft.com/dotnet/api/system.boolean)
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Editor/OpenCode/OpenCodeUpdater.cs#L51)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Editor/OpenCode/OpenCodeUpdater.cs#L65)
 
 ### Update() {#update}
 
@@ -85,5 +109,5 @@ public static Task<(bool Success, string Log)> Update()
 
 **Returns** `Task<(bool Success, string Log)>`
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Editor/OpenCode/OpenCodeUpdater.cs#L71)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Editor/OpenCode/OpenCodeUpdater.cs#L85)
 

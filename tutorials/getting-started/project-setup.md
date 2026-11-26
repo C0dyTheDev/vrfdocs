@@ -42,7 +42,7 @@ token, ask the VRF Team or follow GitLab's own guide.
 
 ## 3) Install VR Framework Core
 
-Open **VRFramework** → **Packages** → **VRF Package Manager**.
+Open **VRFramework** → **VRF Package Manager**.
 
 The 4.0 package manager reads a **registry**, so you no longer paste a URL per stream. It shows a card
 per package - **Core** first, then the extensions - each with the versions available and what is
@@ -65,12 +65,21 @@ Installing takes several minutes; Unity recompiles a few times along the way.
 
 ## 4) Run the project setup
 
-Open **VRFramework** → **Set Up Project for VR** and press **Set Up Project**.
+Open **VRFramework** → **Set Up Project for VR**. The window lists every step the setup can take, in
+two groups, each step with a box to tick:
 
-This is one run that configures everything an Android VR build needs:
+- **Project** - written into the project and committed with it, so they run once per project.
+- **This machine** - kept out of git, so everybody who works on the project runs them on their own
+  computer: the Android build target, the agent tooling and the window layout.
+
+On a new project every step is ticked. Press **Run Selected**. **All**, **This Machine Only** and
+**None** change what is ticked.
+
+Together the steps configure everything an Android VR build needs:
 
 - switches the build target to **Android** and checks the build support is there
 - copies the framework's settings, resources and editor layout into the project
+- gives **Bakery** a folder for its lightmapping data
 - installs the packages the framework depends on, and allows pre-release packages
 - sets up **XR Plug-in Management** and the **OpenXR** features the framework uses
 - sets the **render pipeline** and quality levels
@@ -79,18 +88,22 @@ This is one run that configures everything an Android VR build needs:
 - imports the **TextMesh Pro** essentials and the XR samples
 - installs the platform's **remote shutdown plugin** and creates the **StreamingAssets** it reads
 - copies the **speech recognition model** into StreamingAssets
-- fetches the framework's **.gitignore**
+- fetches the framework's **.gitignore** into the project root
+- applies the framework's **Ultimate Editor Enhancer** settings
 - sets up the agent tooling: **OpenCode**, Unity's **MCP relay** and bridge, and the primer they read
+- arranges the editor windows in the framework's layout
 
 > **Existing project settings are overwritten.** On a project that is not brand new, commit your work
 > first.
 
 Unity recompiles several times during the run. The setup carries on by itself and the window keeps its
-place - **leave the editor alone** until the last step reports.
+place - **leave the editor alone** until the last step reports. **Cancel** stops a run part-way.
 
-When it finishes, press **Apply VRF Layout** in the same window if you want the framework's window
-arrangement (you can also do it later from **VRFramework** → **Appearance** → **Apply VRF Editor
-Layout**).
+To get the framework's window arrangement back later, press **Apply VRF Layout** in the same window, or
+use **VRFramework** → **Apply VRF Editor Layout**.
+
+> **Cloned a project somebody else already set up?** The project steps came with it from git. Open the
+> setup window and it ticks only this machine's steps for you - press **Run Selected**.
 
 ---
 
@@ -121,5 +134,6 @@ production build for the platform.
 - Read the **Console**. The framework's own messages are prefixed **VRFramework:** and say what stops
   working as a consequence.
 - Open **VRFramework** → **Logger** for the framework's own log, which is easier to read than the
-  console when several modules are starting at once.
+  console when several modules are starting at once. Clicking the log line in Unity's status bar, at the
+  bottom of the editor, opens it too.
 - Still stuck? Report it through **Report an issue** in the VRF Package Manager, or contact the VRF Team.

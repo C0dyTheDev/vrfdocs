@@ -37,6 +37,7 @@ sidebar_position: 0
 | [`RecenterWatchRule`](/api/vrframework-core-editors-validation/RecenterWatchRule) | A recenter watch that cannot do its job: not on a wrist bone, so it never moves with the hand; on the wrong hand's wrist for what it says it is worn on; with no trigger to read the |
 | [`RenderingRule`](/api/vrframework-core-editors-validation/RenderingRule) | Checks the render pipeline settings VR needs to run smoothly. |
 | [`ReportContributorRule`](/api/vrframework-core-editors-validation/ReportContributorRule) | What this scene adds to the session report. |
+| [`SafeZonePassthroughRule`](/api/vrframework-core-editors-validation/SafeZonePassthroughRule) | Checks that a safe zone set to show the real room outside it can: the passthrough features on and a render pipeline that keeps the alpha channel. |
 | [`SceneCameraRule`](/api/vrframework-core-editors-validation/SceneCameraRule) | Checks the scene's cameras: that there is one, and that it is the rig's. |
 | [`SceneInBuildRule`](/api/vrframework-core-editors-validation/SceneInBuildRule) | Checks that the open scene is in the build settings, so it can actually be loaded. |
 | [`SceneScaffoldRule`](/api/vrframework-core-editors-validation/SceneScaffoldRule) | Checks that the open scene has the objects a framework scene is built from. |

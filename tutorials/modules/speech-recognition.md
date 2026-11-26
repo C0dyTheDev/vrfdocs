@@ -58,8 +58,14 @@ scenario does not finish a step nobody has reached yet.
 > Give a phrase several keywords rather than one exact sentence. People do not say the phrase you wrote
 > down: "otevři ventil", "otevřít ventil" and "otevři to" should all count, and each is one keyword.
 
-## Testing without a headset
+## Testing
 
-The module can take its audio from an **audio clip** instead of a microphone, which is how you test a
-phrase in the editor without saying anything out loud. Swap the input on the manager, point it at a
-recording, and the rest of the module behaves exactly as it does on the device.
+Recognition runs **on the headset only**. The model is encrypted and the library that reads it is built
+for Android, so in the editor the phrases arm and the microphone opens, but nothing is ever recognised.
+
+To test a phrase without saying it out loud, the module can take its audio from an **audio clip**
+instead of a microphone: swap the input on the manager for an **Audio Clip Input**, point it at an
+AudioSource playing a recording of the sentence, and build to the headset.
+
+When a scene stays silent, read the log: the manager warns when it has been listening for three seconds
+without any audio arriving.

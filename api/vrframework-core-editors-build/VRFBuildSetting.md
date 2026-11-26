@@ -100,6 +100,25 @@ public abstract void Apply(VRFBuildContext context)
 | --- | --- | --- |
 | `context` | [`VRFBuildContext`](/api/vrframework-core-editors-build/VRFBuildContext) |  |
 
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Editor/Build/VRFBuildSetting.cs#L73)
+
+### DrawField(SerializedProperty) {#drawfield-serializedproperty}
+
+Draws one of this setting's fields in its section. Return false to leave the field to the
+default property field, which is what every field gets unless a setting says otherwise.
+
+```csharp
+public virtual bool DrawField(SerializedProperty property)
+```
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `property` | [`SerializedProperty`](https://docs.unity3d.com/ScriptReference/SerializedProperty.html) | The field about to be drawn. |
+
+**Returns** [`bool`](https://learn.microsoft.com/dotnet/api/system.boolean)
+
 [View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Editor/Build/VRFBuildSetting.cs#L63)
 
 ### Validate(BuildProfile, ValidationReport) {#validate-buildprofile-validationreport}

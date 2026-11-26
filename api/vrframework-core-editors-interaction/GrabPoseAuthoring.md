@@ -71,7 +71,7 @@ public static int BuildFist(CustomGrabPose pose)
 
 **Returns** [`int`](https://learn.microsoft.com/dotnet/api/system.int32) - How many bones were written.
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Editor/Interaction/GrabPoseAuthoring.cs#L289)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Editor/Interaction/GrabPoseAuthoring.cs#L302)
 
 ### Cancel(GripPoint) {#cancel-grippoint}
 
@@ -112,7 +112,7 @@ public static int CloseOntoObject(GrabbableObject grabbable, CustomGrabPose pose
 
 **Returns** [`int`](https://learn.microsoft.com/dotnet/api/system.int32) - How many fingers were posed.
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Editor/Interaction/GrabPoseAuthoring.cs#L252)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Editor/Interaction/GrabPoseAuthoring.cs#L265)
 
 ### CurlOf(CustomGrabPose, FingerType) {#curlof-customgrabpose-fingertype}
 
@@ -134,7 +134,7 @@ public static float CurlOf(CustomGrabPose pose, FingerType finger)
 
 **Returns** [`float`](https://learn.microsoft.com/dotnet/api/system.single) - 0 at the open hand, 1 at the fist.
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Editor/Interaction/GrabPoseAuthoring.cs#L374)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Editor/Interaction/GrabPoseAuthoring.cs#L387)
 
 ### Editing(GripPoint) {#editing-grippoint}
 
@@ -207,7 +207,7 @@ public static int Mirror(CustomGrabPose from, CustomGrabPose to)
 
 **Returns** [`int`](https://learn.microsoft.com/dotnet/api/system.int32) - How many bones were mirrored.
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Editor/Interaction/GrabPoseAuthoring.cs#L433)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Editor/Interaction/GrabPoseAuthoring.cs#L446)
 
 ### MirrorTo(GripPoint, CustomGrabPose) {#mirrorto-grippoint-customgrabpose}
 
@@ -231,7 +231,7 @@ public static HandType? MirrorTo(GripPoint point, CustomGrabPose from)
 
 **Returns** `HandType?` - The side that was written, or null when it could not be.
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Editor/Interaction/GrabPoseAuthoring.cs#L499)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Editor/Interaction/GrabPoseAuthoring.cs#L512)
 
 ### OpenHand(CustomGrabPose) {#openhand-customgrabpose}
 
@@ -249,7 +249,45 @@ public static int OpenHand(CustomGrabPose pose)
 
 **Returns** [`int`](https://learn.microsoft.com/dotnet/api/system.int32) - How many bones were written.
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Editor/Interaction/GrabPoseAuthoring.cs#L307)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Editor/Interaction/GrabPoseAuthoring.cs#L320)
+
+### Place(CustomGrabPose, GripPoint, HandType) {#place-customgrabpose-grippoint-handtype}
+
+Puts a hand where a grip point's pose for that side says, shaped as the pose says, or on the
+grip point when there is no pose yet. Records nothing for undo; the caller does.
+
+```csharp
+public static void Place(CustomGrabPose ghost, GripPoint point, HandType hand)
+```
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `ghost` | [`CustomGrabPose`](/api/vrframework-interaction-runtime/CustomGrabPose) | The hand to place. |
+| `point` | [`GripPoint`](/api/vrframework-interaction-runtime/GripPoint) | The grip point whose pose is copied. |
+| `hand` | [`HandType`](/api/vrframework-interaction-runtime/HandType) | Which side's pose to read. |
+
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Editor/Interaction/GrabPoseAuthoring.cs#L189)
+
+### PutWristAt(CustomGrabPose, Pose) {#putwristat-customgrabpose-pose}
+
+Moves a hand so its wrist stands at a pose. The wrist is usually a bone somewhere under the
+hand's root rather than the root itself, so the root moves by whatever it takes to put the wrist
+there.
+
+```csharp
+public static void PutWristAt(CustomGrabPose ghost, Pose want)
+```
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `ghost` | [`CustomGrabPose`](/api/vrframework-interaction-runtime/CustomGrabPose) | The hand to move. |
+| `want` | [`Pose`](https://docs.unity3d.com/ScriptReference/Pose.html) | Where the wrist should be, in world space. |
+
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Editor/Interaction/GrabPoseAuthoring.cs#L217)
 
 ### SetCurl(CustomGrabPose, FingerType, float) {#setcurl-customgrabpose-fingertype-single}
 
@@ -272,7 +310,7 @@ public static int SetCurl(CustomGrabPose pose, FingerType finger, float amount)
 
 **Returns** [`int`](https://learn.microsoft.com/dotnet/api/system.int32) - How many bones were written.
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Editor/Interaction/GrabPoseAuthoring.cs#L330)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Editor/Interaction/GrabPoseAuthoring.cs#L343)
 
 ### SideOf(CustomGrabPose) {#sideof-customgrabpose}
 
@@ -290,7 +328,7 @@ public static HandType SideOf(CustomGrabPose pose)
 
 **Returns** [`HandType`](/api/vrframework-interaction-runtime/HandType) - The side.
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Editor/Interaction/GrabPoseAuthoring.cs#L232)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Editor/Interaction/GrabPoseAuthoring.cs#L245)
 
 ### SkeletonFor(CustomGrabPose) {#skeletonfor-customgrabpose}
 
@@ -308,5 +346,5 @@ public static HandSkeleton SkeletonFor(CustomGrabPose pose)
 
 **Returns** [`HandSkeleton`](/api/vrframework-interaction-runtime/HandSkeleton) - The skeleton, or null when the ghost has no bones that look like fingers.
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Editor/Interaction/GrabPoseAuthoring.cs#L222)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Editor/Interaction/GrabPoseAuthoring.cs#L235)
 

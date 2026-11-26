@@ -18,7 +18,7 @@ sidebar_position: 0
 | [`CameraLookCheck`](/api/vrframework-interaction-runtime/CameraLookCheck) | Raises an event once the player has looked at this object for long enough - used to confirm the player has actually seen something before a step continues. |
 | [`Constraint`](/api/vrframework-interaction-runtime/Constraint) | Lets the object turn about one axis, or slide along one, while this grip point is held. |
 | [`Constraint.Limit`](/api/vrframework-interaction-runtime/Constraint.Limit) | One end of the travel: where it is, and what happens when the object gets there. |
-| [`CustomGrabPose`](/api/vrframework-interaction-runtime/CustomGrabPose) | Marks a hand that is standing in for the player's while a pose is authored on a grip point. |
+| [`CustomGrabPose`](/api/vrframework-interaction-runtime/CustomGrabPose) | Marks a hand the pose tools can bend, and says which of its bones is the wrist. |
 | [`Finger`](/api/vrframework-interaction-runtime/Finger) | One finger of the hand mesh: its joints, and whether it is currently frozen. |
 | [`FingerController`](/api/vrframework-interaction-runtime/FingerController) | Sits on one finger of the hand and reports to GrabHand/api/vrframework-interaction-runtime/GrabHand when that finger touches an object within reach, which is what the physical grab |
 | [`FingerSetting`](/api/vrframework-interaction-runtime/FingerSetting) | Whether one finger takes part in a grab. |
@@ -32,6 +32,7 @@ sidebar_position: 0
 | [`GripPose`](/api/vrframework-interaction-runtime/GripPose) | One authored hand shape at one GripPoint/api/vrframework-interaction-runtime/GripPoint: where the hand sits relative to the point, and what its fingers do once it is there. |
 | [`GripSequence`](/api/vrframework-interaction-runtime/GripSequence) | Joins several mechanisms into one path: which may be worked, in what order, and what happens along the way. |
 | [`GripSequence.Stage`](/api/vrframework-interaction-runtime/GripSequence.Stage) | One place along one mechanism, and what happens when the mechanism gets there. |
+| [`HandHighlight`](/api/vrframework-interaction-runtime/HandHighlight) | A ghost hand standing on an object to show the player where to hold it, built and posed in the scene like any other part of the object. |
 | [`HandParts`](/api/vrframework-interaction-runtime/HandParts) | Which hand a collider belongs to, whichever layer of the hand it sits on. |
 | [`HandPose`](/api/vrframework-interaction-runtime/HandPose) | A hand shape, stored as local bone rotations and matched onto a hand mesh by bone name. |
 | [`HandPoseSide`](/api/vrframework-interaction-runtime/HandPoseSide) | One hand's worth of a pose. |
@@ -43,6 +44,7 @@ sidebar_position: 0
 | [`HighlightData`](/api/vrframework-interaction-runtime/HighlightData) | What a highlighted renderer looked like before it was highlighted, so Highlight/api/vrframework-interaction-runtime/Highlight can put it back exactly as it was. |
 | [`HoldSettings`](/api/vrframework-interaction-runtime/HoldSettings) |  |
 | [`InteractionModule`](/api/vrframework-interaction-runtime/InteractionModule) | The interaction module. |
+| [`PassthroughView`](/api/vrframework-interaction-runtime/PassthroughView) | Swaps what the rig camera shows between the scene and the real room around the player. |
 | [`PhysicalFinger`](/api/vrframework-interaction-runtime/PhysicalFinger) | Pairs a finger with the collider component that reports its contacts. |
 | [`PhysicsFinger`](/api/vrframework-interaction-runtime/PhysicsFinger) | One finger's own body: a small rigidbody chasing the tip of a tracked finger, which the world can stop and which can push things about. |
 | [`PhysicsFingers`](/api/vrframework-interaction-runtime/PhysicsFingers) | Gives a hand's fingers bodies of their own, so they can push things about, be stopped by the world, and hold the hand off whatever they land on. |
@@ -50,8 +52,10 @@ sidebar_position: 0
 | [`PhysicsHold`](/api/vrframework-interaction-runtime/PhysicsHold) | One hand holding one object, without ever teleporting it. |
 | [`PhysicsPalm`](/api/vrframework-interaction-runtime/PhysicsPalm) | What the hand's own body is resting on, so the palm can press with it. |
 | [`PlayerRecenter`](/api/vrframework-interaction-runtime/PlayerRecenter) | A place to put the player. |
+| [`PlayerSafeZone`](/api/vrframework-interaction-runtime/PlayerSafeZone) | A boundary around a PlayerRecenter/api/vrframework-interaction-runtime/PlayerRecenter that shows the player where it is safe to stand. |
 | [`PokeButton`](/api/vrframework-interaction-runtime/PokeButton) | A surface that travels when it is pressed: a button, a key, a pedal, a plunger. |
 | [`PokeInteractable`](/api/vrframework-interaction-runtime/PokeInteractable) | A surface fingers stop on and that says when they are on it: petting, stroking, smearing, and a button being pressed. |
+| [`PoseFreedom`](/api/vrframework-interaction-runtime/PoseFreedom) | Which fingers of an authored pose hold the pose, and which the player keeps. |
 | [`RecenterWatch`](/api/vrframework-interaction-runtime/RecenterWatch) | A watch worn on one wrist that the other hand holds a finger on to put the player back where they belong. |
 | [`RootPosition`](/api/vrframework-interaction-runtime/RootPosition) | Watches hand tracking coming and going and hides whatever a hand is holding while that hand is untracked, so a held object does not float about on its own. |
 | [`SnapDropZone`](/api/vrframework-interaction-runtime/SnapDropZone) | A place an object belongs. |
@@ -66,6 +70,7 @@ sidebar_position: 0
 
 | Name | Summary |
 | --- | --- |
+| [`CurlLimit`](/api/vrframework-interaction-runtime/CurlLimit) | How far one joint of a constrained finger may close: as far as the authored pose bends it, and no further. |
 | [`FingerSolve`](/api/vrframework-interaction-runtime/FingerSolve) | How far one finger got before it met the object, and whether it met it at all. |
 | [`PhysicsPalm.Rest`](/api/vrframework-interaction-runtime/PhysicsPalm.Rest) | One declared collider the hand is resting on, and how. |
 | [`PokeContact`](/api/vrframework-interaction-runtime/PokeContact) | One part of a hand pressing on one surface: where it landed, which way the surface faces there, and how far past it the player's own hand actually got. |
@@ -77,6 +82,7 @@ sidebar_position: 0
 | --- | --- |
 | [`Constraint.Axis`](/api/vrframework-interaction-runtime/Constraint.Axis) | Which of the pivot's three axes the motion runs along or about. |
 | [`Constraint.Motion`](/api/vrframework-interaction-runtime/Constraint.Motion) | Whether the object travels in a straight line or turns. |
+| [`FingerFreedom`](/api/vrframework-interaction-runtime/FingerFreedom) | How much of an authored pose one finger keeps once a hand has taken it. |
 | [`FingerType`](/api/vrframework-interaction-runtime/FingerType) | The fingers of a hand, as flags, so a grabbable can ask for any combination of them. |
 | [`GrabType`](/api/vrframework-interaction-runtime/GrabType) | The ways an object can be picked up. |
 | [`GripConstraint.Moves`](/api/vrframework-interaction-runtime/GripConstraint.Moves) | What a constraint moves when the hand works it. |

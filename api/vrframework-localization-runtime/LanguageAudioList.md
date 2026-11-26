@@ -19,18 +19,6 @@ public class LanguageAudioList
 
 **Inheritance:** [`object`](https://learn.microsoft.com/dotnet/api/system.object) ← `LanguageAudioList`
 
-## Constructors
-
-### LanguageAudioList() {#ctor}
-
-Builds an entry with one slot per configured language.
-
-```csharp
-public LanguageAudioList()
-```
-
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Language/Classes/Data/Audio/LanguageAudioList.cs#L25)
-
 ## Fields
 
 ### elements {#elements}
@@ -72,7 +60,7 @@ public string guid { get; set; }
 
 **Returns** [`string`](https://learn.microsoft.com/dotnet/api/system.string)
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Language/Classes/Data/Audio/LanguageAudioList.cs#L36)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Language/Classes/Data/Audio/LanguageAudioList.cs#L31)
 
 ## Methods
 
@@ -86,7 +74,7 @@ public static LanguageAudioElement[] GenerateElements()
 
 **Returns** `LanguageAudioElement[]` - One empty element per language, or an empty array when there is no language manager.
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Language/Classes/Data/Audio/LanguageAudioList.cs#L59)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Language/Classes/Data/Audio/LanguageAudioList.cs#L54)
 
 ### RegenerateList() {#regeneratelist}
 
@@ -97,5 +85,5 @@ clips over by language ID so nothing already assigned is lost.
 public void RegenerateList()
 ```
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Language/Classes/Data/Audio/LanguageAudioList.cs#L75)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Language/Classes/Data/Audio/LanguageAudioList.cs#L70)
 

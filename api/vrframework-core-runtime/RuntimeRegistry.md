@@ -58,11 +58,12 @@ Drops every registration and reopens registration. Called between play sessions.
 public static void Clear()
 ```
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Core/RuntimeRegistry.cs#L76)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Core/RuntimeRegistry.cs#L89)
 
 ### Get\<T>() {#get-1}
 
-The service registered under `T`, or null when nothing has registered one.
+The service registered under `T`, or null when nothing has registered one
+or the object that did has since been destroyed.
 Use [`Resolve<T>(Action<T>, Func<T, bool>)`](/api/vrframework-core-runtime/RuntimeRegistry#resolve-1-0-boolean) instead while the scene may still be starting up.
 
 ```csharp
@@ -77,7 +78,7 @@ public static T Get<T>() where T : class
 
 **Returns** `T` - The registered implementation, or null.
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Core/RuntimeRegistry.cs#L70)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Core/RuntimeRegistry.cs#L72)
 
 ### MarkRegistrationComplete() {#markregistrationcomplete}
 
@@ -87,7 +88,7 @@ Called by VRCore once every module in the scene has been initialised.
 public static void MarkRegistrationComplete()
 ```
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Core/RuntimeRegistry.cs#L95)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Core/RuntimeRegistry.cs#L108)
 
 ### Register\<T>(T) {#register-1-0}
 
@@ -122,7 +123,7 @@ a module that simply has not registered yet.
 public static void ReopenRegistration()
 ```
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Core/RuntimeRegistry.cs#L89)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Core/RuntimeRegistry.cs#L102)
 
 ### Resolve\<T>(Action\<T>, Func\<T, bool>) {#resolve-1-0-boolean}
 
@@ -150,7 +151,7 @@ public static IEnumerator Resolve<T>(Action<T> onResolved, Func<T, bool> until =
 
 **Returns** [`IEnumerator`](https://learn.microsoft.com/dotnet/api/system.collections.ienumerator) - A coroutine that completes once the service is handed over.
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Core/RuntimeRegistry.cs#L124)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Core/RuntimeRegistry.cs#L137)
 
 ### ResolveLocalization(Action\<ILocalizationService>) {#resolvelocalization-ilocalizationservice}
 
@@ -168,7 +169,7 @@ public static IEnumerator ResolveLocalization(Action<ILocalizationService> onRes
 
 **Returns** [`IEnumerator`](https://learn.microsoft.com/dotnet/api/system.collections.ienumerator) - A coroutine that completes once localization is settled.
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Core/RuntimeRegistry.cs#L168)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Core/RuntimeRegistry.cs#L181)
 
 ### Unregister\<T>() {#unregister-1}
 
@@ -184,5 +185,5 @@ public static void Unregister<T>() where T : class
 | --- | --- |
 | `T` | Service interface to withdraw. |
 
-[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Core/RuntimeRegistry.cs#L59)
+[View source](https://git.cie-group.cz/vr-framework/vrf4/core/-/blob/main/Runtime/Scripts/Core/RuntimeRegistry.cs#L60)
 

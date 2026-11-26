@@ -50,6 +50,7 @@ sidebar_position: 0
 | [`SpeechPhraseEditor`](/api/vrframework-core-editors-defaults/SpeechPhraseEditor) | Default framework inspector for SpeechPhrase/api/vrframework-speech-runtime/SpeechPhrase. |
 | [`SpriteChangerEditor`](/api/vrframework-core-editors-defaults/SpriteChangerEditor) | Default framework inspector for SpriteChanger/api/vrframework-core-runtime/SpriteChanger. |
 | [`TeleportArcEditor`](/api/vrframework-core-editors-defaults/TeleportArcEditor) | Default framework inspector for TeleportArc/api/vrframework-movement-runtime/TeleportArc. |
+| [`TeleportLockEditor`](/api/vrframework-core-editors-defaults/TeleportLockEditor) | Default framework inspector for TeleportLock/api/vrframework-movement-runtime/TeleportLock. |
 | [`VisionFaderEditor`](/api/vrframework-core-editors-defaults/VisionFaderEditor) | Default framework inspector for VisionFader/api/vrframework-core-runtime/VisionFader. |
 | [`VRCoreEditor`](/api/vrframework-core-editors-defaults/VRCoreEditor) | Default framework inspector for VRCore/api/vrframework-core-runtime/VRCore. |
 | [`VRModuleDefaultEditor`](/api/vrframework-core-editors-defaults/VRModuleDefaultEditor) | Every framework module - AudioManager, PlatformManager, InteractionModule and so on. |
